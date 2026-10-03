@@ -118,7 +118,7 @@ export function PackagesSection() {
           gridClassName="lg:grid-cols-3"
         />
 
-        <div className="mt-10 rounded-md border border-border bg-mist p-5 sm:p-6">
+        <div className="mt-10 rounded-md border border-border border-l-[3px] border-l-brass bg-surface p-5 sm:p-6">
           <p className="leading-relaxed"><strong>Couple or Family:</strong> book any package for two people. One home visit, so the ₹150 collection charge is paid only once.</p>
         </div>
         <p className="mt-6 leading-relaxed">
