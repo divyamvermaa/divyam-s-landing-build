@@ -12,3 +12,4 @@
 - Keep the landing page prerendered at `/` so its content and metadata are present in the initial HTML for local search and slow mobile connections.
 - Keep diagnostic tests and health packages in typed data modules so visible lists and pricing remain auditable.
 - Keep all displayed test prices in the typed price data module and cover exact values with tests.
+- Keep visible FAQ content and FAQ structured data sourced from the same typed data module so they cannot drift.
