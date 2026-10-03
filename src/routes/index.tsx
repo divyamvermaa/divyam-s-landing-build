@@ -9,6 +9,14 @@ import {
   PackagesSection,
 } from "@/components/LandingSections";
 import {
+  CertificatesSection,
+  HomeCollectionSection,
+  PricesSection,
+  ReportTimeSection,
+  TeamSection,
+  WhyUsSection,
+} from "@/components/LandingSectionsTwo";
+import {
   BRAND,
   GOOGLE_SITE_VERIFICATION,
   MAPS_QUERY,
@@ -206,6 +214,12 @@ function Index() {
         <PackagesSection />
         <HowItWorksSection />
         <ConcernsSection />
+        <ReportTimeSection />
+        <WhyUsSection />
+        <TeamSection />
+        <PricesSection />
+        <HomeCollectionSection />
+        <CertificatesSection />
       </main>
 
       <footer className="bg-primary px-4 py-8 text-center text-base text-primary-foreground">
