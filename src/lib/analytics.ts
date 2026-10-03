@@ -6,13 +6,17 @@ const META_PIXEL_ID = "";
 type ClickType = "whatsapp_click" | "call_click" | "directions_click";
 
 type DataLayerEntry = Record<string, unknown>;
+type FbqFunction = ((...args: unknown[]) => void) & {
+  queue: unknown[][];
+  loaded: boolean;
+  version: string;
+};
 
 declare global {
   interface Window {
     dataLayer: DataLayerEntry[];
     gtag?: (...args: unknown[]) => void;
-    fbq?: ((...args: unknown[]) => void) & { queue?: unknown[][]; loaded?: boolean; version?: string };
-    requestIdleCallback?: (callback: () => void) => number;
+    fbq?: FbqFunction;
   }
 }
 
@@ -48,10 +52,9 @@ export function initializeAnalytics() {
     }
 
     if (META_PIXEL_ID) {
-      const fbq = ((...args: unknown[]) => {
-        fbq.queue = fbq.queue || [];
-        fbq.queue.push(args);
-      }) as Window["fbq"];
+      const queue: unknown[][] = [];
+      const fbq = ((...args: unknown[]) => queue.push(args)) as FbqFunction;
+      fbq.queue = queue;
       fbq.loaded = true;
       fbq.version = "2.0";
       window.fbq = fbq;
