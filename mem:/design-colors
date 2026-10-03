@@ -1,0 +1,6 @@
+---
+name: Divyam Diagnostics exact brand colours
+description: Exact hexadecimal palette and restricted use of Booking Green.
+type: design
+---
+Use exact hex tokens: Petrol Blue #0E4D64; Booking Green #128C4A with hover #0F7A40; Brass Gold #B8862B; Deep Brass #9A6B1F; Ink #1F2A30; Warm Paper #FAF8F4; Mist Blue #E6F0F2; white surface #FFFFFF; border tint #C9DCE1. Booking Green is only for booking and WhatsApp buttons.
