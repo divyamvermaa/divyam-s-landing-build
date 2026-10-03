@@ -12,6 +12,6 @@
 - [x] Make the Couple or Family package note distinct on the Mist Blue section.
 - [x] Add report timing, reasons, team, prices, home collection, and certificates sections.
 - [x] Verify price rows, supplied prices, native price details, initial HTML, and responsive layouts.
-- [ ] Add the story, FAQ, visit, closing action, and complete footer with supplied copy.
-- [ ] Add FAQ structured data generated from the visible FAQ source.
+- [x] Add the story, FAQ, visit, closing action, and complete footer with supplied copy.
+- [x] Add FAQ structured data generated from the visible FAQ source.
 - [ ] Verify production performance, shipped asset sizes, initial HTML, and desktop/360px/390px layouts.
