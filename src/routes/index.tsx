@@ -143,6 +143,8 @@ function Index() {
                 alt="Divyam Diagnostics"
                 width="410"
                 height="112"
+                loading="lazy"
+                decoding="async"
                 className="h-8 w-auto sm:h-11 lg:h-[52px]"
               />
               <span className="mt-0.5 border-brass/60 sm:mt-0 sm:border-l sm:pl-3">
