@@ -72,10 +72,9 @@ export function FaqSection() {
 }
 
 const VISIT_DETAILS = [
-  { label: "Address", value: ADDRESS, icon: MapPin },
-  { label: "Landmark", value: LANDMARK, icon: LandmarkIcon },
-  { label: "Hours", value: HOURS, icon: Clock3 },
-  { label: "Phone and WhatsApp", value: PHONE_DISPLAY, icon: MessageCircle },
+  { content: ADDRESS, icon: MapPin },
+  { content: `Landmark: ${LANDMARK}`, icon: LandmarkIcon },
+  { content: HOURS, icon: Clock3 },
 ] as const;
 
 export function VisitSection() {
@@ -87,17 +86,27 @@ export function VisitSection() {
         <h2 className="section-heading">Visit us</h2>
         <div className="mt-9 grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
           <div>
-            <dl className="space-y-5">
-              {VISIT_DETAILS.map(({ label, value, icon: Icon }) => (
-                <div key={label} className="flex items-start gap-4">
+            <div className="space-y-5">
+              {VISIT_DETAILS.map(({ content, icon: Icon }) => (
+                <div key={content} className="flex items-start gap-4">
                   <Icon className="mt-0.5 size-6 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
-                  <div>
-                    <dt className="font-semibold text-primary">{label}</dt>
-                    <dd className="mt-1 leading-relaxed">{value}</dd>
-                  </div>
+                  <p className="leading-relaxed">{content}</p>
                 </div>
               ))}
-            </dl>
+              <div className="flex items-start gap-4">
+                <MessageCircle className="mt-0.5 size-6 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
+                <p className="leading-relaxed">
+                  Phone and WhatsApp:{" "}
+                  <CallButton
+                    section="visit_us_number"
+                    label={PHONE_DISPLAY}
+                    className="focus-ring text-primary underline underline-offset-4"
+                  >
+                    {PHONE_DISPLAY}
+                  </CallButton>
+                </p>
+              </div>
+            </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <DirectionsButton section="visit_us" label="Get directions" className="focus-ring inline-flex min-h-12 items-center justify-center rounded-md bg-primary px-5 font-semibold text-primary-foreground">
                 Get directions
