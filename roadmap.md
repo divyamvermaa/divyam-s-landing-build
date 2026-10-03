@@ -9,6 +9,6 @@
 - [x] Add the searchable test list and package cards with supplied data and prices.
 - [x] Add the three-step process and concern links with supplied copy.
 - [x] Verify exact copy, prices, hero framing, and 360px/390px/desktop layouts.
-- [ ] Make the Couple or Family package note distinct on the Mist Blue section.
-- [ ] Add report timing, reasons, team, prices, home collection, and certificates sections.
-- [ ] Verify price rows, supplied prices, native price details, initial HTML, and responsive layouts.
+- [x] Make the Couple or Family package note distinct on the Mist Blue section.
+- [x] Add report timing, reasons, team, prices, home collection, and certificates sections.
+- [x] Verify price rows, supplied prices, native price details, initial HTML, and responsive layouts.
