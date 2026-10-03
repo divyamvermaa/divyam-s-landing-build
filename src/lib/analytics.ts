@@ -53,7 +53,9 @@ export function initializeAnalytics() {
 
     if (META_PIXEL_ID) {
       const queue: unknown[][] = [];
-      const fbq = ((...args: unknown[]) => queue.push(args)) as FbqFunction;
+      const fbq = ((...args: unknown[]) => {
+        queue.push(args);
+      }) as FbqFunction;
       fbq.queue = queue;
       fbq.loaded = true;
       fbq.version = "2.0";
