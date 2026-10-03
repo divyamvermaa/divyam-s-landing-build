@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the landing page prerendered at `/` so its content and metadata are present in the initial HTML for local search and slow mobile connections.
