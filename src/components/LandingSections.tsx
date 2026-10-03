@@ -1,4 +1,4 @@
-import { useState, type ComponentType } from "react";
+import { useState } from "react";
 import {
   Activity,
   Bean,
@@ -10,6 +10,7 @@ import {
   Sun,
   Thermometer,
   Venus,
+  type LucideIcon,
 } from "lucide-react";
 
 import { WhatsAppButton } from "@/components/ContactButtons";
@@ -212,7 +213,7 @@ export function HowItWorksSection() {
         <ol className="mt-9 grid gap-8 lg:grid-cols-3">
           {HOW_STEPS.map((step) => (
             <li key={step.number}>
-              <StepImage imageSrc={step.imageSrc} imageAlt={step.imageAlt} />
+              <StepImage {...(step.imageSrc ? { imageSrc: step.imageSrc } : {})} imageAlt={step.imageAlt} />
               <div className="mt-5 flex items-start gap-4">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">{step.number}</span>
                 <div>
@@ -253,7 +254,7 @@ function StepImage({ imageSrc, imageAlt }: Pick<HowStep, "imageSrc" | "imageAlt"
 
 type Concern = {
   label: string;
-  icon: ComponentType<{ className?: string; strokeWidth?: number; "aria-hidden"?: boolean }>;
+  icon: LucideIcon;
 };
 
 const CONCERNS: Concern[] = [
