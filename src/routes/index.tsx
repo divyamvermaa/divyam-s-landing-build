@@ -99,16 +99,18 @@ function Index() {
       <header className="site-header sticky top-0 z-40 border-b border-brass bg-background">
         <div className="mx-auto flex h-full max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
           <a href="#top" className="focus-ring flex shrink-0 items-center gap-3" aria-label="Divyam Diagnostics">
-            <img
-              src="/images/logo-horizontal.webp"
-              alt="Divyam Diagnostics"
-              width="410"
-              height="112"
-              className="header-logo h-11 w-auto lg:h-[52px]"
-            />
-            <span className="hidden border-l border-brass/60 pl-3 sm:block">
-              <span className="block text-sm font-semibold text-primary">#SahiReport, Time Par</span>
-              <span className="block text-xs font-semibold text-deep-brass">Since 1999</span>
+            <span className="flex flex-col items-start sm:flex-row sm:items-center sm:gap-3">
+              <img
+                src="/images/logo-horizontal.webp"
+                alt="Divyam Diagnostics"
+                width="410"
+                height="112"
+                className="h-8 w-auto sm:h-11 lg:h-[52px]"
+              />
+              <span className="mt-0.5 border-brass/60 sm:mt-0 sm:border-l sm:pl-3">
+                <span className="block text-[10px] leading-tight font-semibold text-primary sm:text-sm">#SahiReport, Time Par</span>
+                <span className="block text-[10px] leading-tight font-semibold text-deep-brass sm:text-xs">Since 1999</span>
+              </span>
             </span>
           </a>
 
