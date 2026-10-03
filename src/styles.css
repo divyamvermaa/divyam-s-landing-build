@@ -243,6 +243,15 @@
   font-weight: 600;
 }
 
+.faq-item[open] .details-chevron,
+.price-details[open] .details-chevron {
+  transform: rotate(180deg);
+}
+
+.details-chevron {
+  transition: transform 160ms ease;
+}
+
 @utility nav-link {
   display: inline-flex;
   min-height: 48px;
