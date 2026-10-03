@@ -17,13 +17,22 @@ import {
   WhyUsSection,
 } from "@/components/LandingSectionsTwo";
 import {
+  ClosingCtaSection,
+  FaqSection,
+  StorySection,
+  VisitSection,
+} from "@/components/LandingSectionsThree";
+import {
+  ADDRESS,
   BRAND,
   GOOGLE_SITE_VERIFICATION,
+  HOURS,
   MAPS_QUERY,
   PHONE_DISPLAY,
   SITE_URL,
   WHATSAPP_MESSAGES,
 } from "@/config/site";
+import { FAQ_ITEMS } from "@/data/faq";
 
 const pageTitle = "Divyam Diagnostics | Pathology Lab & Blood Tests in Ara (Arrah)";
 const pageDescription =
@@ -64,7 +73,7 @@ export const Route = createFileRoute("/")({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": ["MedicalBusiness", "DiagnosticLab"],
+          "@type": ["LocalBusiness", "MedicalBusiness", "DiagnosticLab"],
           name: BRAND,
           alternateName: ["Divyam Path Labs", "Divyam Janch Ghar"],
           url: SITE_URL,
@@ -102,6 +111,21 @@ export const Route = createFileRoute("/")({
           currenciesAccepted: "INR",
         }),
       },
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: FAQ_ITEMS.map((item) => ({
+            "@type": "Question",
+            name: item.question,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.answer,
+            },
+          })),
+        }),
+      },
     ],
   }),
   component: Index,
@@ -119,6 +143,8 @@ function Index() {
                 alt="Divyam Diagnostics"
                 width="410"
                 height="112"
+                loading="lazy"
+                decoding="async"
                 className="h-8 w-auto sm:h-11 lg:h-[52px]"
               />
               <span className="mt-0.5 border-brass/60 sm:mt-0 sm:border-l sm:pl-3">
@@ -220,10 +246,36 @@ function Index() {
         <PricesSection />
         <HomeCollectionSection />
         <CertificatesSection />
+        <StorySection />
+        <FaqSection />
+        <VisitSection />
+        <ClosingCtaSection />
       </main>
 
-      <footer className="bg-primary px-4 py-8 text-center text-base text-primary-foreground">
-        © 1999 to 2026 Divyam Diagnostics
+      <footer className="border-t border-brass bg-primary px-4 py-10 text-center text-base text-primary-foreground sm:px-6">
+        <div className="mx-auto max-w-5xl space-y-3">
+          <p><strong className="font-display text-xl">Divyam Diagnostics</strong> (formerly Divyam Janch Ghar)</p>
+          <p className="text-sm">#SahiReport, Time Par · Since 1999</p>
+          <p className="text-sm leading-relaxed">
+            {ADDRESS} ·{" "}
+            <CallButton section="footer" label={PHONE_DISPLAY} className="focus-ring underline underline-offset-4">
+              {PHONE_DISPLAY}
+            </CallButton>{" "}
+            · {HOURS}
+          </p>
+          <p className="text-sm leading-relaxed">Registered under the Clinical Establishment Act, Provisional Reg. No. BJR-10/2022</p>
+          <p className="text-sm">Payments accepted: UPI, cash</p>
+          <nav className="flex flex-wrap justify-center gap-x-3 gap-y-2 text-sm" aria-label="Footer navigation">
+            <a className="focus-ring underline underline-offset-4" href="#tests">Tests</a>
+            <span aria-hidden="true">·</span>
+            <a className="focus-ring underline underline-offset-4" href="#packages">Packages</a>
+            <span aria-hidden="true">·</span>
+            <a className="focus-ring underline underline-offset-4" href="#home-collection">Home Collection</a>
+            <span aria-hidden="true">·</span>
+            <a className="focus-ring underline underline-offset-4" href="#contact">Contact</a>
+          </nav>
+          <p className="pt-2 text-sm">© 1999 to 2026 Divyam Diagnostics</p>
+        </div>
       </footer>
 
       <div className="mobile-action-bar fixed inset-x-0 bottom-0 z-50 border-t border-border bg-surface px-3 md:hidden">
