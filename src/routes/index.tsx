@@ -3,6 +3,12 @@ import { CalendarDays, Check, ClipboardCheck, FlaskConical, ShieldCheck } from "
 
 import { CallButton, WhatsAppButton } from "@/components/ContactButtons";
 import {
+  ConcernsSection,
+  FindTestSection,
+  HowItWorksSection,
+  PackagesSection,
+} from "@/components/LandingSections";
+import {
   BRAND,
   GOOGLE_SITE_VERIFICATION,
   MAPS_QUERY,
@@ -108,8 +114,8 @@ function Index() {
                 className="h-8 w-auto sm:h-11 lg:h-[52px]"
               />
               <span className="mt-0.5 border-brass/60 sm:mt-0 sm:border-l sm:pl-3">
-                <span className="block text-[10px] leading-tight font-semibold text-primary sm:text-sm">#SahiReport, Time Par</span>
-                <span className="block text-[10px] leading-tight font-semibold text-deep-brass sm:text-xs">Since 1999</span>
+                <span className="block text-[13px] leading-tight font-semibold text-primary sm:text-sm">#SahiReport, Time Par</span>
+                <span className="block text-xs leading-tight font-semibold text-deep-brass">Since 1999</span>
               </span>
             </span>
           </a>
@@ -125,7 +131,7 @@ function Index() {
             message={WHATSAPP_MESSAGES.general}
             section="header"
             label="Book on WhatsApp"
-            className="booking-button focus-ring ml-auto shrink-0 px-3 text-sm sm:px-5 lg:ml-4 lg:text-base"
+            className="booking-button focus-ring ml-auto shrink-0 px-2 text-sm sm:px-5 lg:ml-4 lg:text-base"
           >
             Book on WhatsApp
           </WhatsAppButton>
@@ -195,6 +201,11 @@ function Index() {
             <TrustItem icon={FlaskConical}>Specialised tests via NABL-accredited partner labs</TrustItem>
           </div>
         </section>
+
+        <FindTestSection />
+        <PackagesSection />
+        <HowItWorksSection />
+        <ConcernsSection />
       </main>
 
       <footer className="bg-primary px-4 py-8 text-center text-base text-primary-foreground">
