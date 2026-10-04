@@ -13,3 +13,4 @@
 - Keep diagnostic tests and health packages in typed data modules so visible lists and pricing remain auditable.
 - Keep all displayed test prices in the typed price data module and cover exact values with tests.
 - Keep visible FAQ content and FAQ structured data sourced from the same typed data module so they cannot drift.
+- Keep concern recommendations referencing the typed diagnostic test catalogue by exact test name so markers and displayed names stay consistent.

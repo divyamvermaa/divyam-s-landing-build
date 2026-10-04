@@ -3,8 +3,10 @@ export type TestPrice = {
   price: string;
 };
 
-export const COMMON_TEST_PRICES: TestPrice[] = [
-  { test: "Blood sugar (fasting / PP / random)", price: "₹50 each" },
+export const ALL_TEST_PRICES: TestPrice[] = [
+  { test: "Blood sugar fasting (BSF)", price: "₹50" },
+  { test: "Blood sugar PP (BSPP)", price: "₹50" },
+  { test: "Blood sugar random (BSR)", price: "₹50" },
   { test: "CBC", price: "₹300" },
   { test: "LFT", price: "₹600" },
   { test: "KFT", price: "₹700" },
@@ -14,24 +16,15 @@ export const COMMON_TEST_PRICES: TestPrice[] = [
   { test: "Dengue", price: "₹1,000" },
   { test: "Malaria", price: "₹1,200" },
   { test: "Widal", price: "₹50" },
-];
-
-export const ALL_TEST_PRICES: TestPrice[] = [
-  { test: "Blood sugar fasting (BSF)", price: "₹50" },
-  { test: "Blood sugar PP (BSPP)", price: "₹50" },
-  { test: "Blood sugar random (BSR)", price: "₹50" },
   { test: "HbA1c", price: "₹700" },
-  { test: "CBC", price: "₹300" },
   { test: "ESR", price: "₹150" },
   { test: "BT/CT (bleeding and clotting time)", price: "₹100" },
   { test: "Prothrombin time", price: "₹1,200" },
   { test: "Blood grouping", price: "₹50" },
-  { test: "LFT", price: "₹600" },
   { test: "SGOT", price: "₹100" },
   { test: "SGPT", price: "₹100" },
   { test: "Serum bilirubin", price: "₹100" },
   { test: "Alkaline phosphatase", price: "₹350" },
-  { test: "KFT", price: "₹700" },
   { test: "Creatinine", price: "₹100" },
   { test: "Uric acid", price: "₹300" },
   { test: "Sodium, potassium, calcium", price: "₹500" },
@@ -44,12 +37,6 @@ export const ALL_TEST_PRICES: TestPrice[] = [
   { test: "Thyroid profile", price: "₹600" },
   { test: "Vitamin D", price: "₹1,200" },
   { test: "Vitamin B12", price: "₹1,000" },
-  { test: "HIV", price: "₹300" },
-  { test: "HCV", price: "₹300" },
-  { test: "HBsAg", price: "₹200" },
-  { test: "Dengue", price: "₹1,000" },
-  { test: "Malaria", price: "₹1,200" },
-  { test: "Widal", price: "₹50" },
   { test: "Urine routine", price: "₹50" },
   { test: "Urine culture", price: "₹200" },
   { test: "Semen analysis", price: "₹300" },

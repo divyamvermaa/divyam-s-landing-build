@@ -1,8 +1,10 @@
+import { useRef, useState } from "react";
 import { Camera, CheckCircle2, ChevronDown, ClipboardCheck, IndianRupee, Microscope, Stethoscope, type LucideIcon } from "lucide-react";
 
 import { WhatsAppButton } from "@/components/ContactButtons";
+import { Button } from "@/components/ui/button";
 import { WHATSAPP_MESSAGES } from "@/config/site";
-import { ALL_TEST_PRICES, COMMON_TEST_PRICES, type TestPrice } from "@/data/prices";
+import { ALL_TEST_PRICES } from "@/data/prices";
 
 export function ReportTimeSection() {
   return (
@@ -103,46 +105,69 @@ function StaffImage({ imageSrc, imageAlt }: Pick<StaffMember, "imageSrc" | "imag
 }
 
 export function PricesSection() {
+  const [expanded, setExpanded] = useState(false);
+  const tableRef = useRef<HTMLDivElement>(null);
+
+  const toggleExpanded = () => {
+    if (expanded) {
+      setExpanded(false);
+      requestAnimationFrame(() => {
+        const target = tableRef.current;
+        if (!target) return;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+      });
+      return;
+    }
+    setExpanded(true);
+  };
+
   return (
     <section id="prices" className="scroll-section bg-mist">
       <div className="section-shell">
         <h2 className="section-heading">Jo daam likha, wahi daam.</h2>
         <p className="mt-4 text-lg">No fake MRP. No surprise charges at the counter.</p>
-        <PriceTable caption="Common test prices" prices={COMMON_TEST_PRICES} />
-        <details className="price-details mt-7">
-          <summary className="focus-ring inline-flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-md border-2 border-primary bg-surface px-5 font-semibold text-primary">
-            See all tests and prices
-            <ChevronDown className="details-chevron size-5" aria-hidden="true" />
-          </summary>
-          <div className="mt-8">
-            <h3 className="font-display text-2xl font-semibold text-primary sm:text-3xl">All tests and prices</h3>
-            <p className="mt-3 leading-relaxed">Package prices are the individual prices added together.</p>
-            <PriceTable caption="All test prices" prices={ALL_TEST_PRICES} />
-          </div>
-        </details>
+        <div ref={tableRef} className="mt-7 scroll-mt-28 overflow-hidden rounded-md border border-border bg-surface">
+          <table className="w-full table-fixed border-collapse text-left text-base sm:text-lg">
+            <caption className="sr-only">Test prices</caption>
+            <thead className="bg-primary text-primary-foreground">
+              <tr><th className="w-[72%] px-4 py-3 font-semibold sm:px-5">Test</th><th className="w-[28%] px-4 py-3 text-right font-semibold sm:px-5">Price</th></tr>
+            </thead>
+            <tbody id="all-test-price-rows">
+              {ALL_TEST_PRICES.map((item, index) => (
+                <tr key={item.test} hidden={!expanded && index >= 12} className={index % 2 === 1 ? "bg-mist" : "bg-surface"}>
+                  <td className="break-words px-4 py-3 leading-snug sm:px-5">{item.test}</td>
+                  <td className="px-4 py-3 text-right font-medium whitespace-nowrap tabular-nums sm:px-5">{item.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <Button
+          type="button"
+          variant="outline"
+          aria-expanded={expanded}
+          aria-controls="all-test-price-rows"
+          onClick={toggleExpanded}
+          className="focus-ring mt-7 min-h-12 border-2 border-primary bg-surface px-5 text-base font-semibold text-primary"
+        >
+          {expanded ? "Show fewer tests" : "See all tests and prices"}
+          <ChevronDown className={`size-5 transition-transform ${expanded ? "rotate-180" : ""}`} aria-hidden="true" />
+        </Button>
+        <div className="mt-8 rounded-md border border-border border-l-[3px] border-l-brass bg-surface p-5">
+          <p className="text-lg font-bold text-primary">Your test isn't on this list?</p>
+          <p className="mt-3 leading-relaxed">Send us the test name or a photo of your doctor's prescription on WhatsApp. We'll tell you the price and when your report will be ready.</p>
+          <WhatsAppButton
+            message={WHATSAPP_MESSAGES.notListed}
+            section="prices_not_listed"
+            label="Send your prescription on WhatsApp"
+            className="booking-button focus-ring mt-5 px-6 text-base"
+          >
+            Send your prescription on WhatsApp
+          </WhatsAppButton>
+        </div>
       </div>
     </section>
-  );
-}
-
-function PriceTable({ caption, prices }: { caption: string; prices: TestPrice[] }) {
-  return (
-    <div className="mt-7 overflow-hidden rounded-md border border-border bg-surface">
-      <table className="w-full table-fixed border-collapse text-left text-base sm:text-lg">
-        <caption className="sr-only">{caption}</caption>
-        <thead className="bg-primary text-primary-foreground">
-          <tr><th className="w-[72%] px-4 py-3 font-semibold sm:px-5">Test</th><th className="w-[28%] px-4 py-3 text-right font-semibold sm:px-5">Price</th></tr>
-        </thead>
-        <tbody>
-          {prices.map((item, index) => (
-            <tr key={item.test} className={index % 2 === 1 ? "bg-mist" : "bg-surface"}>
-              <td className="break-words px-4 py-3 leading-snug sm:px-5">{item.test}</td>
-              <td className="px-4 py-3 text-right font-medium whitespace-nowrap tabular-nums sm:px-5">{item.price}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }
 

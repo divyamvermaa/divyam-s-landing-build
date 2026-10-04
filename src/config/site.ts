@@ -16,6 +16,7 @@ export const WHATSAPP_MESSAGES = {
   package: (name: string) => `Hi, I want to book the ${name}`,
   concern: (name: string) => `Hi, I want tests for ${name}`,
   testEnquiry: "Hi, I want to ask about a test",
+  notListed: "Hi, my test isn't on your price list. Can you tell me the price?",
 } as const;
 
 export function waLink(message: string) {
