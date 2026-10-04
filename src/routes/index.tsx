@@ -222,7 +222,7 @@ function Index() {
 
         <section className="bg-mist" aria-label="Trust information">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <div className="grid gap-3 rounded-lg border border-border bg-surface p-5 sm:grid-cols-2 sm:gap-0 lg:grid-cols-4">
+            <div className="trust-grid rounded-lg border border-border bg-surface">
             <TrustItem icon={CalendarDays}>Serving Ara since 1999</TrustItem>
             <TrustItem icon={ShieldCheck}>
               Registered under the Clinical Establishment Act, Provisional Reg. No. BJR-10/2022
@@ -307,7 +307,7 @@ type TrustItemProps = {
 
 function TrustItem({ icon: Icon, children }: TrustItemProps) {
   return (
-    <div className="flex gap-3 sm:border-r sm:border-primary/15 sm:px-5 sm:py-1 sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:last:border-r-0 first:pl-0 last:pr-0">
+    <div className="trust-item flex gap-3">
       <Icon className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
       <p className="text-base leading-6 text-foreground">{children}</p>
     </div>

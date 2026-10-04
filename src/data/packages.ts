@@ -63,4 +63,10 @@ export const FULL_BODY_PACKAGES: HealthPackage[] = [
     includes: "Full Body + Vitamins, plus sodium, potassium, calcium, CRP",
     price: "₹6,700",
   },
+  {
+    name: "Child Health Check (0–10 years)",
+    forWhom: "Yearly check-up, frequent fever or tummy trouble, poor appetite",
+    includes: "CBC, ESR, urine routine, stool routine, vitamin D, blood group",
+    price: "₹2,050",
+  },
 ];

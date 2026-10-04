@@ -22,3 +22,5 @@
 - [x] Verify production hydration, every action link, and desktop/360px/390px layouts.
 - [x] Replace the test catalogue and rebuild test search, concern panels, and the expandable price table.
 - [x] Verify revised interactions, responsive layouts, tests, and Fast 4G production performance.
+- [x] Align the trust-strip grid and package-card actions, then add and test the child health package.
+- [x] Verify the production layout at 390px, 768px, and 1280px with no errors or overflow.

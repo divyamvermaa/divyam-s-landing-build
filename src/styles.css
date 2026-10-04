@@ -256,6 +256,51 @@
   background: rgb(250 248 244 / 88%);
 }
 
+.trust-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+}
+
+.trust-item {
+  min-width: 0;
+  padding: 1rem 1.25rem;
+}
+
+.trust-item:not(:last-child) {
+  border-bottom: 1px solid rgb(14 77 100 / 15%);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trust-item:nth-child(odd) {
+    border-right: 1px solid rgb(14 77 100 / 15%);
+  }
+
+  .trust-item:nth-child(n + 3) {
+    border-bottom: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .trust-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .trust-item:not(:last-child) {
+    border-right: 1px solid rgb(14 77 100 / 15%);
+  }
+
+  .trust-item,
+  .trust-item:not(:last-child) {
+    border-bottom: 0;
+  }
+}
+
 @media (min-width: 768px) {
   .hero-overlay {
     background: linear-gradient(90deg, #FAF8F4 0%, rgb(250 248 244 / 94%) 45%, rgb(250 248 244 / 78%) 100%);
