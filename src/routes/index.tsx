@@ -172,9 +172,21 @@ function Index() {
       </header>
 
       <main>
-        <section id="top" className="scroll-section">
-          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8 lg:py-20">
-            <div className="max-w-[600px]">
+        <section id="top" className="scroll-section relative isolate overflow-hidden">
+          <img
+            src="/images/lab-hero-1280.webp"
+            srcSet="/images/lab-hero-640.webp 640w, /images/lab-hero-1280.webp 1280w"
+            sizes="100vw"
+            alt="Hands adjusting a microscope in a pathology lab in Ara"
+            width="1280"
+            height="853"
+            fetchPriority="high"
+            decoding="async"
+            className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-right"
+          />
+          <div className="hero-overlay pointer-events-none absolute inset-0 z-10" aria-hidden="true" />
+          <div className="relative z-20 mx-auto flex max-w-7xl items-center px-4 py-12 sm:px-6 sm:py-16 lg:min-h-[560px] lg:px-8 lg:py-20">
+            <div className="max-w-[640px]">
               <p className="mb-5 text-base font-semibold text-primary sm:text-lg">
                 Home sample collection anywhere in Ara · ₹150 flat
               </p>
@@ -197,33 +209,20 @@ function Index() {
                 ))}
               </ul>
               <WhatsAppButton
-                message={WHATSAPP_MESSAGES.homeCollection}
+                message={WHATSAPP_MESSAGES.general}
                 section="hero"
-                label="Book home collection"
+                label="Book Your Test Now"
                 className="booking-button focus-ring mt-8 w-full px-6 text-lg sm:w-auto"
               >
-                Book home collection
+                Book Your Test Now
               </WhatsAppButton>
-            </div>
-
-            <div className="aspect-[3/2] w-full overflow-hidden rounded-lg bg-mist">
-              <img
-                src="/images/lab-hero-1280.webp"
-                srcSet="/images/lab-hero-640.webp 640w, /images/lab-hero-1280.webp 1280w"
-                sizes="(min-width: 1024px) 46vw, 100vw"
-                alt="Hands adjusting a microscope in a pathology lab in Ara"
-                width="1280"
-                height="853"
-                fetchPriority="high"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
             </div>
           </div>
         </section>
 
         <section className="bg-mist" aria-label="Trust information">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-px px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+            <div className="grid gap-3 rounded-lg border border-border bg-surface p-5 sm:grid-cols-2 sm:gap-0 lg:grid-cols-4">
             <TrustItem icon={CalendarDays}>Serving Ara since 1999</TrustItem>
             <TrustItem icon={ShieldCheck}>
               Registered under the Clinical Establishment Act, Provisional Reg. No. BJR-10/2022
@@ -232,6 +231,7 @@ function Index() {
               Every report checked by our technologist Pramod Verma (DMLT), then reviewed and signed by Dr Juned Ahmad, MBBS, MD (Physician), Reg. No. 63614/2025
             </TrustItem>
             <TrustItem icon={FlaskConical}>Specialised tests via NABL-accredited partner labs</TrustItem>
+            </div>
           </div>
         </section>
 
@@ -307,9 +307,9 @@ type TrustItemProps = {
 
 function TrustItem({ icon: Icon, children }: TrustItemProps) {
   return (
-    <div className="flex gap-4 border-b border-primary/15 py-6 sm:min-h-44 sm:border-r sm:px-6 lg:min-h-0 lg:border-b-0 lg:px-7 first:pl-0 last:border-0 last:pr-0">
-      <Icon className="mt-1 size-7 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
-      <p className="text-base leading-relaxed text-foreground sm:text-[17px]">{children}</p>
+    <div className="flex gap-3 sm:border-r sm:border-primary/15 sm:px-5 sm:py-1 sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:last:border-r-0 first:pl-0 last:pr-0">
+      <Icon className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
+      <p className="text-base leading-6 text-foreground">{children}</p>
     </div>
   );
 }

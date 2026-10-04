@@ -252,6 +252,16 @@
   transition: transform 160ms ease;
 }
 
+.hero-overlay {
+  background: rgb(250 248 244 / 88%);
+}
+
+@media (min-width: 768px) {
+  .hero-overlay {
+    background: linear-gradient(90deg, #FAF8F4 0%, rgb(250 248 244 / 94%) 45%, rgb(250 248 244 / 78%) 100%);
+  }
+}
+
 @utility nav-link {
   display: inline-flex;
   min-height: 48px;

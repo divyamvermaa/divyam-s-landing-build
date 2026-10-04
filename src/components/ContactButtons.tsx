@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { AnchorHTMLAttributes, MouseEvent, ReactNode } from "react";
 
 import { MAPS_QUERY, PHONE_TEL, waLink } from "@/config/site";
 import { trackClick } from "@/lib/analytics";
@@ -14,6 +14,25 @@ type WhatsAppButtonProps = SharedProps & {
   message: string;
 };
 
+function openOutsideIframe(event: MouseEvent<HTMLAnchorElement>, url: string) {
+  if (window.self === window.top) return;
+
+  event.preventDefault();
+  const popup = window.open(url, "_blank", "noopener,noreferrer");
+  if (popup) return;
+
+  try {
+    if (window.top) {
+      window.top.location.href = url;
+      return;
+    }
+  } catch {
+    // Cross-origin frames may prevent navigation of the top window.
+  }
+
+  window.location.href = url;
+}
+
 export function WhatsAppButton({
   message,
   section,
@@ -21,13 +40,18 @@ export function WhatsAppButton({
   children,
   className,
 }: WhatsAppButtonProps) {
+  const url = waLink(message);
+
   return (
     <a
-      href={waLink(message)}
+      href={url}
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       className={className}
-      onClick={() => trackClick("whatsapp_click", section, label)}
+      onClick={(event) => {
+        trackClick("whatsapp_click", section, label);
+        openOutsideIframe(event, url);
+      }}
     >
       {children}
     </a>
@@ -54,13 +78,18 @@ type DirectionsButtonProps = SharedProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href" | "onClick" | "target" | "rel">;
 
 export function DirectionsButton({ section, label, children, className, ...props }: DirectionsButtonProps) {
+  const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_QUERY)}`;
+
   return (
     <a
-      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_QUERY)}`}
+      href={url}
       target="_blank"
-      rel="noopener"
+      rel="noopener noreferrer"
       className={className}
-      onClick={() => trackClick("directions_click", section, label)}
+      onClick={(event) => {
+        trackClick("directions_click", section, label);
+        openOutsideIframe(event, url);
+      }}
       {...props}
     >
       {children}
