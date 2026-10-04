@@ -1,22 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { ALL_TEST_PRICES, COMMON_TEST_PRICES } from "@/data/prices";
+import { ALL_TEST_PRICES } from "@/data/prices";
 
 describe("test price tables", () => {
-  it("contains exactly 10 common test prices", () => {
-    expect(COMMON_TEST_PRICES).toHaveLength(10);
-  });
-
   it("contains exactly 37 full test prices", () => {
     expect(ALL_TEST_PRICES).toHaveLength(37);
   });
 
-  it.each([
-    ["Blood sugar (fasting / PP / random)", "₹50 each"], ["CBC", "₹300"], ["LFT", "₹600"],
-    ["KFT", "₹700"], ["HIV", "₹300"], ["HCV", "₹300"], ["HBsAg", "₹200"],
-    ["Dengue", "₹1,000"], ["Malaria", "₹1,200"], ["Widal", "₹50"],
-  ])("keeps the supplied common price for %s", (test, price) => {
-    expect(COMMON_TEST_PRICES.find((item) => item.test === test)?.price).toBe(price);
+  it("keeps the required first 12 tests in order", () => {
+    expect(ALL_TEST_PRICES.slice(0, 12).map((item) => item.test)).toEqual([
+      "Blood sugar fasting (BSF)", "Blood sugar PP (BSPP)", "Blood sugar random (BSR)",
+      "CBC", "LFT", "KFT", "HIV", "HCV", "HBsAg", "Dengue", "Malaria", "Widal",
+    ]);
   });
 
   it.each([
