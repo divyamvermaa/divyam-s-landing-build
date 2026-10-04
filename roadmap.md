@@ -20,3 +20,5 @@
 - [x] Rework the hero, trust strip, test enquiry, packages, process, and story sections to the revised layout and copy.
 - [x] Make WhatsApp and directions links safe inside embedded previews.
 - [x] Verify production hydration, every action link, and desktop/360px/390px layouts.
+- [ ] Replace the test catalogue and rebuild test search, concern panels, and the expandable price table.
+- [ ] Verify revised interactions, responsive layouts, tests, and Fast 4G production performance.
