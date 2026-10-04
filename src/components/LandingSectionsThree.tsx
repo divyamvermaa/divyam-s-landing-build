@@ -21,29 +21,12 @@ import { FAQ_ITEMS } from "@/data/faq";
 export function StorySection() {
   return (
     <section id="story" className="scroll-section bg-background">
-      <div className="section-shell grid items-center gap-10 lg:grid-cols-[1fr_320px] lg:gap-16">
-        <div className="max-w-3xl">
-          <h2 className="section-heading">Ara ka apna lab, 1999 se</h2>
-          <p className="mt-7 leading-relaxed">
-            We started on 3rd December 1999. For more than 26 years, families across Ara have trusted us with their tests, and so have their doctors.
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+        <div className="max-w-[720px]">
+          <h2 className="section-heading">About us</h2>
+          <p className="mt-6 leading-relaxed">
+            Ara's own pathology lab since 3 December 1999, trusted by families and doctors for 26 years. You may know us as <strong>Divyam Janch Ghar</strong>: same lab, same people, now <strong>Divyam Diagnostics</strong>.
           </p>
-          <p className="mt-4 leading-relaxed">
-            You may know us as <strong>Divyam Janch Ghar</strong>. Same lab, same people, a new name: <strong>Divyam Diagnostics</strong>.
-          </p>
-        </div>
-        <div className="flex flex-col items-center">
-          <img
-            src="/images/logo-full.webp"
-            alt="Divyam Diagnostics logo"
-            width="480"
-            height="474"
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-[220px]"
-          />
-          <div className="mt-6 flex size-24 items-center justify-center rounded-full border border-brass text-center font-display text-lg font-semibold leading-tight text-deep-brass">
-            Since 1999
-          </div>
         </div>
       </div>
     </section>

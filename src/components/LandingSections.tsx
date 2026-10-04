@@ -2,7 +2,6 @@ import { useState } from "react";
 import {
   Activity,
   Bean,
-  Camera,
   Droplet,
   HeartPulse,
   Shield,
@@ -73,14 +72,14 @@ export function FindTestSection() {
         </div>
 
         <div className="mt-10">
-          <p className="text-lg leading-relaxed">Can't find your test? Message us. If we don't run it here, we'll arrange it.</p>
+          <p className="text-lg leading-relaxed">Can't find your test? Message us.</p>
           <WhatsAppButton
             message={WHATSAPP_MESSAGES.testEnquiry}
             section="find_test"
-            label="Ask about a test on WhatsApp"
+            label="Ask about the test now"
             className="booking-button focus-ring mt-5 px-6 text-base sm:text-lg"
           >
-            Ask about a test on WhatsApp
+            Ask about the test now
           </WhatsAppButton>
         </div>
       </div>
@@ -103,14 +102,7 @@ export function PackagesSection() {
     <section id="packages" className="scroll-section bg-mist">
       <div className="section-shell">
         <h2 className="section-heading">Health checkup packages</h2>
-        <p className="mt-4 text-lg">Real prices. Every test listed. No fake MRP.</p>
-
-        <PackageGroup
-          title="Same-day packages"
-          description="Tested in our own lab. Report the same day if your sample reaches us by 2 PM."
-          packages={SAME_DAY_PACKAGES}
-          gridClassName="lg:grid-cols-4"
-        />
+        <PackageCards packages={SAME_DAY_PACKAGES} gridClassName="mt-8 lg:grid-cols-4" />
         <PackageGroup
           title="Full body packages"
           description="Routine tests the same day. Specialised tests in 3 to 5 days."
@@ -153,25 +145,31 @@ function PackageGroup({
     <div className="mt-12">
       <h3 className="font-display text-2xl font-semibold text-primary sm:text-3xl">{title}</h3>
       <p className="mt-3 leading-relaxed">{description}</p>
-      <div className={`mt-6 grid gap-5 md:grid-cols-2 ${gridClassName}`}>
-        {packages.map((item) => (
-          <article key={item.name} className="flex h-full flex-col rounded-md border border-border bg-surface p-5 sm:p-6">
-            <h4 className="font-display text-2xl font-semibold text-primary">{item.name}</h4>
-            <p className="mt-5 leading-relaxed"><strong>For:</strong> {item.forWhom}</p>
-            <p className="mt-3 leading-relaxed"><strong>Includes:</strong> {item.includes}</p>
-            <p className="mt-6 font-display text-3xl font-bold text-primary">{item.price}</p>
-            <span className="mt-4 w-fit rounded-md bg-mist px-3 py-2 text-sm font-semibold text-primary">Home collection available</span>
-            <WhatsAppButton
-              message={WHATSAPP_MESSAGES.package(item.name)}
-              section="packages"
-              label={item.name}
-              className="booking-button focus-ring mt-6 w-full px-5 text-base"
-            >
-              Book this package
-            </WhatsAppButton>
-          </article>
-        ))}
-      </div>
+      <PackageCards packages={packages} gridClassName={`mt-6 ${gridClassName}`} />
+    </div>
+  );
+}
+
+function PackageCards({ packages, gridClassName }: { packages: HealthPackage[]; gridClassName: string }) {
+  return (
+    <div className={`grid gap-5 md:grid-cols-2 ${gridClassName}`}>
+      {packages.map((item) => (
+        <article key={item.name} className="flex h-full flex-col rounded-md border border-border bg-surface p-5 sm:p-6">
+          <h4 className="font-display text-2xl font-semibold text-primary">{item.name}</h4>
+          <p className="mt-5 leading-relaxed"><strong>For:</strong> {item.forWhom}</p>
+          <p className="mt-3 leading-relaxed"><strong>Includes:</strong> {item.includes}</p>
+          <p className="mt-6 font-display text-3xl font-bold text-primary">{item.price}</p>
+          <span className="mt-4 w-fit rounded-md bg-mist px-3 py-2 text-sm font-semibold text-primary">Home collection available</span>
+          <WhatsAppButton
+            message={WHATSAPP_MESSAGES.package(item.name)}
+            section="packages"
+            label={item.name}
+            className="booking-button focus-ring mt-6 w-full px-5 text-base"
+          >
+            Book this package
+          </WhatsAppButton>
+        </article>
+      ))}
     </div>
   );
 }
@@ -180,8 +178,6 @@ type HowStep = {
   number: number;
   title: string;
   description: string;
-  imageAlt: string;
-  imageSrc?: string;
 };
 
 const HOW_STEPS: HowStep[] = [
@@ -189,19 +185,16 @@ const HOW_STEPS: HowStep[] = [
     number: 1,
     title: "Message us",
     description: "Send your test name or a photo of your prescription on WhatsApp. We'll confirm the price and when your report will be ready.",
-    imageAlt: "Sending a test request to Divyam Diagnostics on WhatsApp",
   },
   {
     number: 2,
     title: "Give your sample",
     description: "Walk into our lab, or book home collection and a trained collector comes to you.",
-    imageAlt: "Sample collector at a patient's door in Ara",
   },
   {
     number: 3,
     title: "Get your report",
     description: "Collect it at our counter, or we'll deliver it to your doctor.",
-    imageAlt: "Report handed over at the Divyam Diagnostics counter",
   },
 ];
 
@@ -210,11 +203,10 @@ export function HowItWorksSection() {
     <section id="how-it-works" className="scroll-section bg-background">
       <div className="section-shell">
         <h2 className="section-heading">How it works</h2>
-        <ol className="mt-9 grid gap-8 lg:grid-cols-3">
+        <ol className="mt-9 grid gap-5 lg:grid-cols-3">
           {HOW_STEPS.map((step) => (
             <li key={step.number}>
-              <StepImage {...(step.imageSrc ? { imageSrc: step.imageSrc } : {})} imageAlt={step.imageAlt} />
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-primary-foreground">{step.number}</span>
                 <div>
                   <h3 className="font-display text-2xl font-semibold text-primary">{step.title}</h3>
@@ -236,19 +228,6 @@ export function HowItWorksSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function StepImage({ imageSrc, imageAlt }: Pick<HowStep, "imageSrc" | "imageAlt">) {
-  if (imageSrc) {
-    return <img src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" width="640" height="480" className="aspect-[4/3] w-full rounded-md object-cover" />;
-  }
-
-  return (
-    <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 rounded-md bg-mist text-primary">
-      <Camera className="size-7" aria-hidden="true" />
-      <span className="text-sm font-medium">[Photo]</span>
-    </div>
   );
 }
 
