@@ -1,20 +1,11 @@
-# Divyam Diagnostics first-page build
+# Trust strip and package card fixes
 
-## Build
-- Establish the supplied colour and typography system with self-hosted Source Serif 4 and Inter.
-- Add the exact site constants, WhatsApp/call tracking helpers, reusable link buttons, and disabled payment placeholder.
-- Build only the sticky header, hero, trust strip, fixed mobile action bar, and temporary footer using the supplied copy verbatim.
-- Generate the specified faceless pathology-lab photograph and prepare responsive WebP versions.
-- Place the supplied brand assets, create favicon sizes, and reserve image dimensions to prevent layout shifts.
-
-## Search and performance
-- Add page-specific title, description, canonical, social tags, optional Google verification, and the supplied JSON-LD.
-- Add robots.txt and a one-page sitemap dated 2026-10-03.
-- Prerender `/`, preload the primary fonts and hero image, and defer analytics scripts until after page load.
+## Implementation
+- Rework the trust strip into a one-column, two-column, and four-column grid with equal item padding and breakpoint-specific internal dividers.
+- Split each package card into content and action areas so prices, availability labels, and booking buttons align within every grid row.
+- Add the Child Health Check package as the final full-body package with the supplied copy and price.
+- Extend package tests to prove the ₹2,050 price equals the six listed test prices from the typed price catalogue.
 
 ## Verification
-- Check the exact copy and requested links, test the existing route test, and inspect desktop and mobile previews for layout or overlap issues.
-
-## Assumptions
-- The supplied logo files are visible assets, not design references.
-- The social image uses the requested public logo URL even though it is not a 1200×630 share image.
+- Run the relevant tests and confirm the preview build is clean.
+- Test the production build at 390px, 768px, and 1280px for trust-strip dividers, icon alignment, package action alignment, the new card, console errors, and horizontal overflow.
