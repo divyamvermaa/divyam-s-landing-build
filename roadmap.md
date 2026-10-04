@@ -17,6 +17,6 @@
 - [x] Verify production performance, shipped asset sizes, initial HTML, and desktop/360px/390px layouts.
 - [x] Load the above-the-fold header logo eagerly and restore the exact Visit Us copy.
 - [x] Re-run production, Fast 4G, responsive overflow, tests, and console checks.
-- [ ] Rework the hero, trust strip, test enquiry, packages, process, and story sections to the revised layout and copy.
-- [ ] Make WhatsApp and directions links safe inside embedded previews.
-- [ ] Verify production hydration, every action link, and desktop/360px/390px layouts.
+- [x] Rework the hero, trust strip, test enquiry, packages, process, and story sections to the revised layout and copy.
+- [x] Make WhatsApp and directions links safe inside embedded previews.
+- [x] Verify production hydration, every action link, and desktop/360px/390px layouts.
