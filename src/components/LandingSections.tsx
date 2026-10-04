@@ -171,19 +171,23 @@ function PackageCards({ packages, gridClassName }: { packages: HealthPackage[]; 
     <div className={`grid gap-5 md:grid-cols-2 ${gridClassName}`}>
       {packages.map((item) => (
         <article key={item.name} className="flex h-full flex-col rounded-md border border-border bg-surface p-5 sm:p-6">
-          <h4 className="font-display text-2xl font-semibold text-primary">{item.name}</h4>
-          <p className="mt-5 leading-relaxed"><strong>For:</strong> {item.forWhom}</p>
-          <p className="mt-3 leading-relaxed"><strong>Includes:</strong> {item.includes}</p>
-          <p className="mt-6 font-display text-3xl font-bold text-primary">{item.price}</p>
-          <span className="mt-4 w-fit rounded-md bg-mist px-3 py-2 text-sm font-semibold text-primary">Home collection available</span>
-          <WhatsAppButton
-            message={WHATSAPP_MESSAGES.package(item.name)}
-            section="packages"
-            label={item.name}
-            className="booking-button focus-ring mt-6 w-full px-5 text-base"
-          >
-            Book this package
-          </WhatsAppButton>
+          <div>
+            <h4 className="font-display text-2xl font-semibold text-primary">{item.name}</h4>
+            <p className="mt-5 leading-relaxed"><strong>For:</strong> {item.forWhom}</p>
+            <p className="mt-3 leading-relaxed"><strong>Includes:</strong> {item.includes}</p>
+          </div>
+          <div className="mt-auto pt-6">
+            <p className="font-display text-3xl font-bold text-primary">{item.price}</p>
+            <span className="mt-4 inline-flex rounded-md bg-mist px-3 py-2 text-sm font-semibold text-primary">Home collection available</span>
+            <WhatsAppButton
+              message={WHATSAPP_MESSAGES.package(item.name)}
+              section="packages"
+              label={item.name}
+              className="booking-button focus-ring mt-6 w-full px-5 text-base"
+            >
+              Book this package
+            </WhatsAppButton>
+          </div>
         </article>
       ))}
     </div>
