@@ -24,3 +24,13 @@
 - [x] Verify revised interactions, responsive layouts, tests, and Fast 4G production performance.
 - [x] Align the trust-strip grid and package-card actions, then add and test the child health package.
 - [x] Verify the production layout at 390px, 768px, and 1280px with no errors or overflow.
+- [x] Restructure `/` into the 12 copy-doc sections (30 Nov 2026), with CBC at ₹400 and package prices tested as sums.
+- [x] Replace the test catalogue with the 225-test databank; no in-house vs partner data in the repo.
+- [x] Add `/privacy` (DPDP) and `/contact`, prerendered and linked from the footer.
+- [x] Add security headers (CSP, X-Frame-Options, nosniff, Referrer-Policy) in `public/_headers` and the server entry.
+- [ ] Owner photo for the hero, with its first-person line in the copy doc.
+- [ ] Certificate photographs for section 10.
+- [ ] Contact email, grievance officer name and email in `src/config/site.ts`.
+- [ ] Live Google reviews block (needs a server-side Places API key decision).
+- [ ] HSTS once divyamdiagnostics.com resolves.
+- [ ] Payment phase: `/terms`, `/refund` with concrete timelines, `/thank-you`, Razorpay.
