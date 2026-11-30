@@ -2,12 +2,16 @@ export const BRAND = "Divyam Diagnostics";
 export const PHONE_DISPLAY = "8873758053";
 export const PHONE_TEL = "tel:+918873758053";
 export const WHATSAPP = "918873758053";
+// Must match the Google Business Profile exactly, character for character.
 export const ADDRESS =
-  "3, Mahavir Tola Rd, near Montessori school, Begampur, Maharaja Hata, Nawada, Arrah, Bihar 802302";
+  "Ramna Maidan, 3 Mahavir Tola, in front of Montessori School, Ara, Bhojpur, Bihar 802301";
 export const LANDMARK = "Montessori School";
-export const HOURS = "9 AM to 5 PM, every day";
-export const MAPS_QUERY = "Divyam Path Labs, 3 Mahavir Tola Rd, Arrah, Bihar 802302";
-export const SITE_URL = "https://divyam-diagnostics.lovable.app";
+export const HOURS = "7 AM to 7 PM, all seven days";
+export const HOME_COLLECTION_HOURS = "9 AM to 5 PM";
+export const HOME_COLLECTION_CHARGE = "₹150";
+export const REPLY_PROMISE = "Message us any time. We reply within 30 minutes between 7 AM and 7 PM.";
+export const MAPS_QUERY = "Divyam Diagnostics, Ramna Maidan, 3 Mahavir Tola, Ara, Bhojpur, Bihar 802301";
+export const SITE_URL = "https://divyamdiagnostics.com";
 export const GOOGLE_SITE_VERIFICATION = "";
 
 export const WHATSAPP_MESSAGES = {

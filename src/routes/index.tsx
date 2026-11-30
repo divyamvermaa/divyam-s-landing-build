@@ -82,11 +82,10 @@ export const Route = createFileRoute("/")({
           foundingDate: "1999-12-03",
           address: {
             "@type": "PostalAddress",
-            streetAddress:
-              "3, Mahavir Tola Rd, near Montessori school, Begampur, Maharaja Hata, Nawada",
-            addressLocality: "Arrah",
+            streetAddress: "Ramna Maidan, 3 Mahavir Tola, in front of Montessori School",
+            addressLocality: "Ara",
             addressRegion: "Bihar",
-            postalCode: "802302",
+            postalCode: "802301",
             addressCountry: "IN",
           },
           openingHoursSpecification: [
@@ -101,8 +100,8 @@ export const Route = createFileRoute("/")({
                 "Saturday",
                 "Sunday",
               ],
-              opens: "09:00",
-              closes: "17:00",
+              opens: "07:00",
+              closes: "19:00",
             },
           ],
           hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAPS_QUERY)}`,
