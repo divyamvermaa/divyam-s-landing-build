@@ -126,8 +126,8 @@ function PrivacyPage() {
 
       <h2>How long we keep it</h2>
       <p>
-        We keep test records for as long as the law requires a clinical laboratory to keep them.
-        After that, and when the purpose is over, we delete them. WhatsApp messages that are no
+        We keep test records for three years from the date of the test. After that, and when the
+        purpose is over, we delete them. WhatsApp messages that are no
         longer needed are deleted from the lab's phone.
       </p>
 

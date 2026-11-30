@@ -16,9 +16,9 @@ export const SITE_URL = "https://divyamdiagnostics.com";
 export const GOOGLE_SITE_VERIFICATION = "";
 
 // Owner to supply. Each line renders on /contact and /privacy only once it is filled in.
-export const CONTACT_EMAIL = "";
-export const GRIEVANCE_OFFICER_NAME = "";
-export const GRIEVANCE_EMAIL = "";
+export const CONTACT_EMAIL = "info@divyamdiagnostics.com";
+export const GRIEVANCE_OFFICER_NAME = "Divyam Verma";
+export const GRIEVANCE_EMAIL = "info@divyamdiagnostics.com";
 
 export const LEGAL_NAME = "Divyam Janch Ghar";
 
