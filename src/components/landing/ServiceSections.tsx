@@ -249,10 +249,11 @@ export function PeopleSection() {
       <div className="section-shell pt-0 sm:pt-0 lg:pt-0">
         <Eyebrow>Who handles your sample</Eyebrow>
         <SectionHeading id="people-heading">
-          Your sample is handled only by qualified people.
+          Your sample is handled by trained technologists and checked by a pathologist.
         </SectionHeading>
         <SectionSub>
-          At most places you never find out. Here are the three people every report passes through.
+          At most places you never find out who touched it. Here are the three people every report
+          passes through, and the rules they work to.
         </SectionSub>
 
         <ul className="mt-8 max-w-3xl divide-y divide-brass/50 border-y border-brass/50">
@@ -269,7 +270,10 @@ export function PeopleSection() {
 
         <p className="mt-6 max-w-3xl text-lg leading-relaxed">
           Your report carries the technologist's signature and the doctor's. That is the second
-          check the hero promises.
+          check the hero promises. Samples are handled under standard laboratory protocol, and
+          everything that touches your sample is destroyed under our biomedical waste
+          authorisation, so nothing used on it reaches anyone else. The certificate is in the
+          next section.
         </p>
       </div>
     </section>

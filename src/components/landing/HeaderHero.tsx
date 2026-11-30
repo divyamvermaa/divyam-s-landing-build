@@ -108,6 +108,20 @@ export function Hero() {
               Booking for parents from outside Ara? See how →
             </a>
           </p>
+          <div className="mt-5 flex items-center gap-3">
+            <img
+              src="/images/divyam.webp"
+              alt="Divyam Verma"
+              width={64}
+              height={64}
+              loading="lazy"
+              className="h-14 w-14 shrink-0 rounded-full bg-mist object-cover object-top sm:h-16 sm:w-16"
+            />
+            <p className="text-[15px] leading-snug">
+              <span className="font-semibold text-foreground">I'm Divyam.</span> When you message
+              us, you're messaging me.
+            </p>
+          </div>
           <ReplyLine />
           <p className="mt-4 text-sm leading-snug text-foreground">
             *Report time depends on the test. We'll tell you before we take your sample.

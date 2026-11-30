@@ -70,7 +70,7 @@ const QUICK_ACTIONS: QuickAction[] = [
   {
     icon: Camera,
     label: "Send your prescription",
-    line: "Photo bhejiye. We reply with the price.",
+    line: "Send us a photo. We reply with the price.",
     message: WHATSAPP_MESSAGES.prescription,
   },
   {
