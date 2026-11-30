@@ -205,6 +205,14 @@ export function SiteFooter() {
           </li>
           <li>Serving Ara since 3 December 1999</li>
         </ul>
+        <nav aria-label="Footer" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
+          <a href="/contact" className="focus-ring underline underline-offset-4">
+            Contact
+          </a>
+          <a href="/privacy" className="focus-ring underline underline-offset-4">
+            Privacy policy
+          </a>
+        </nav>
       </div>
     </footer>
   );

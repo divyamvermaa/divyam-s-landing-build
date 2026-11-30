@@ -445,3 +445,45 @@ summary::-webkit-details-marker {
   }
 }
 
+/* /privacy and /contact */
+.legal-body {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.legal-body h2 {
+  margin-top: 2.25rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.legal-body p,
+.legal-body ul,
+.legal-body dl {
+  margin-top: 0.9rem;
+}
+
+.legal-body ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+
+.legal-body li + li {
+  margin-top: 0.35rem;
+}
+
+.legal-body dt {
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.legal-body a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

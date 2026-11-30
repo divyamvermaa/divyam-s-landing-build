@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { PAYMENTS_ENABLED, RAZORPAY_KEY_ID } from "@/config/payments";
 
 const root = path.resolve(__dirname, "..");
-const PAGE_SOURCES = ["components/landing", "routes", "data", "config"];
+const PAGE_SOURCES = ["components/landing", "components/legal", "routes", "data", "config"];
 
 function files(dir: string): string[] {
   const full = path.join(root, dir);

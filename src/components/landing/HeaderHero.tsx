@@ -5,8 +5,7 @@ import { BookButton, ReplyLine } from "@/components/landing/shared";
 import { HOURS, WHATSAPP_MESSAGES } from "@/config/site";
 
 /** Section 1. Logo on the left, one booking button on the right, nothing else. */
-export function SiteHeader() {
-  const logoHref = "#top";
+export function SiteHeader({ logoHref = "#top" }: { logoHref?: string }) {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-brass bg-background">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
