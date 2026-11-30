@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  ADDRESS,
+  HOURS,
+  MAPS_QUERY,
   PHONE_DISPLAY,
+  REPLY_PROMISE,
   PHONE_TEL,
   SITE_URL,
   WHATSAPP_MESSAGES,
@@ -25,6 +29,22 @@ describe("Divyam Diagnostics contact rules", () => {
   });
 
   it("uses the supplied public site URL", () => {
-    expect(SITE_URL).toBe("https://divyam-diagnostics.lovable.app");
+    expect(SITE_URL).toBe("https://divyamdiagnostics.com");
+  });
+
+  it("uses the Google Business Profile address exactly", () => {
+    expect(ADDRESS).toBe(
+      "Ramna Maidan, 3 Mahavir Tola, in front of Montessori School, Ara, Bhojpur, Bihar 802301",
+    );
+    expect(MAPS_QUERY).toBe(
+      "Divyam Diagnostics, Ramna Maidan, 3 Mahavir Tola, Ara, Bhojpur, Bihar 802301",
+    );
+  });
+
+  it("uses the settled lab hours and reply promise", () => {
+    expect(HOURS).toBe("7 AM to 7 PM, all seven days");
+    expect(REPLY_PROMISE).toBe(
+      "Message us any time. We reply within 30 minutes between 7 AM and 7 PM.",
+    );
   });
 });

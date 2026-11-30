@@ -3,6 +3,9 @@ const GA4_MEASUREMENT_ID = "";
 // PASTE ID HERE
 const META_PIXEL_ID = "";
 
+/** /privacy reads this. Setting an ID above also needs the Content-Security-Policy in public/_headers updated. */
+export const ANALYTICS_ENABLED = Boolean(GA4_MEASUREMENT_ID || META_PIXEL_ID);
+
 type ClickType = "whatsapp_click" | "call_click" | "directions_click";
 
 type DataLayerEntry = Record<string, unknown>;

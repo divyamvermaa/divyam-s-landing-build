@@ -1,72 +1,137 @@
+// Health packages. A package price is the sum of the tests inside it: no bundle markup,
+// no struck-out price. src/test/package-data.test.ts checks every sum against prices.ts.
+
+export type PackageName =
+  | "Basic Health Check"
+  | "Fever Panel"
+  | "Liver and Kidney Check"
+  | "Pre-Surgery Check"
+  | "Full Body Checkup"
+  | "Full Body + Vitamins"
+  | "Diabetes Care"
+  | "Women's Wellness"
+  | "Senior Citizen (50+)"
+  | "Child Health Check (0 to 10)";
+
 export type HealthPackage = {
-  name: string;
-  forWhom: string;
-  includes: string;
+  name: PackageName;
+  /** Exact test names from ALL_TEST_PRICES in src/data/prices.ts. */
+  tests: string[];
   price: string;
 };
 
-export const SAME_DAY_PACKAGES: HealthPackage[] = [
-  {
-    name: "Basic Health Check",
-    forWhom: "A yearly check-up",
-    includes: "CBC, fasting sugar, LFT, KFT, urine routine",
-    price: "₹1,700",
-  },
-  {
+const BASIC = ["CBC", "Blood sugar fasting (BSF)", "LFT", "KFT", "Urine routine"];
+const FULL_BODY = [...BASIC, "Lipid profile", "Thyroid profile", "HbA1c"];
+const FULL_BODY_VITAMINS = [...FULL_BODY, "Vitamin D", "Vitamin B12"];
+
+export const PACKAGES: Record<PackageName, HealthPackage> = {
+  "Basic Health Check": { name: "Basic Health Check", tests: BASIC, price: "₹1,800" },
+  "Fever Panel": {
     name: "Fever Panel",
-    forWhom: "Fever for 2 days or more",
-    includes: "CBC, CRP, dengue, malaria, Widal, urine routine",
-    price: "₹3,000",
+    tests: ["CBC", "CRP", "Dengue", "Malaria", "Widal", "Urine routine"],
+    price: "₹3,100",
   },
-  {
+  "Liver and Kidney Check": {
     name: "Liver and Kidney Check",
-    forWhom: "Tiredness, swelling, long-term medicines",
-    includes: "LFT, KFT, sodium, potassium, calcium",
+    tests: ["LFT", "KFT", "Sodium, potassium, calcium"],
     price: "₹1,800",
   },
-  {
+  "Pre-Surgery Check": {
     name: "Pre-Surgery Check",
-    forWhom: "Before an operation",
-    includes: "HIV, HBsAg, HCV, CBC, blood group, fasting sugar, creatinine",
-    price: "₹1,300",
+    tests: [
+      "HIV",
+      "HBsAg",
+      "HCV",
+      "CBC",
+      "Blood grouping",
+      "Blood sugar fasting (BSF)",
+      "Creatinine",
+    ],
+    price: "₹1,400",
+  },
+  "Full Body Checkup": { name: "Full Body Checkup", tests: FULL_BODY, price: "₹3,700" },
+  "Full Body + Vitamins": {
+    name: "Full Body + Vitamins",
+    tests: FULL_BODY_VITAMINS,
+    price: "₹5,900",
+  },
+  "Diabetes Care": {
+    name: "Diabetes Care",
+    tests: [
+      "Blood sugar fasting (BSF)",
+      "Blood sugar PP (BSPP)",
+      "HbA1c",
+      "KFT",
+      "Lipid profile",
+      "Urine routine",
+    ],
+    price: "₹2,150",
+  },
+  "Women's Wellness": {
+    name: "Women's Wellness",
+    tests: ["CBC", "Thyroid profile", "Vitamin D", "Vitamin B12", "Blood sugar fasting (BSF)"],
+    price: "₹3,250",
+  },
+  "Senior Citizen (50+)": {
+    name: "Senior Citizen (50+)",
+    tests: [...FULL_BODY_VITAMINS, "Sodium, potassium, calcium", "CRP"],
+    price: "₹6,800",
+  },
+  "Child Health Check (0 to 10)": {
+    name: "Child Health Check (0 to 10)",
+    tests: ["CBC", "ESR", "Urine routine", "Stool Routine", "Vitamin D", "Blood grouping"],
+    price: "₹2,150",
+  },
+};
+
+export type PackageCard = {
+  package: PackageName;
+  /** The line on the card, exactly as in the copy doc. It changes by tab. */
+  line: string;
+};
+
+export type PackageTab = {
+  tab: "Children" | "Men" | "Women" | "Parents 50+";
+  cards: PackageCard[];
+};
+
+/** Section 7 tabs, Children first. */
+export const PACKAGE_TABS: PackageTab[] = [
+  {
+    tab: "Children",
+    cards: [
+      { package: "Child Health Check (0 to 10)", line: "Growth, appetite and repeated fevers" },
+      { package: "Fever Panel", line: "Fever that will not settle in three days" },
+    ],
+  },
+  {
+    tab: "Men",
+    cards: [
+      { package: "Full Body Checkup", line: "The yearly one, if you have not had one" },
+      { package: "Full Body + Vitamins", line: "Adds vitamin D and B12 for tiredness" },
+      { package: "Diabetes Care", line: "Sugar already high, or it runs in the family" },
+    ],
+  },
+  {
+    tab: "Women",
+    cards: [
+      { package: "Women's Wellness", line: "Blood count, thyroid and the usual checks" },
+      { package: "Full Body + Vitamins", line: "Tiredness, hair fall, weak bones" },
+      { package: "Basic Health Check", line: "The short one, to start somewhere" },
+    ],
+  },
+  {
+    tab: "Parents 50+",
+    cards: [
+      { package: "Senior Citizen (50+)", line: "The full picture, once a year" },
+      { package: "Diabetes Care", line: "Sugar watched properly, not by guess" },
+      { package: "Liver and Kidney Check", line: "For anyone on long-running medicines" },
+    ],
   },
 ];
 
-export const FULL_BODY_PACKAGES: HealthPackage[] = [
-  {
-    name: "Full Body Checkup",
-    forWhom: "A thorough yearly check",
-    includes: "Basic Health Check + lipid profile, thyroid profile, HbA1c",
-    price: "₹3,600",
-  },
-  {
-    name: "Full Body + Vitamins",
-    forWhom: "Tiredness, body pain, hair fall",
-    includes: "Full Body Checkup + vitamin D, vitamin B12",
-    price: "₹5,800",
-  },
-  {
-    name: "Diabetes Care",
-    forWhom: "Diabetics, or checking your sugar",
-    includes: "Fasting and PP sugar, HbA1c, KFT, lipid profile, urine routine",
-    price: "₹2,150",
-  },
-  {
-    name: "Women's Wellness",
-    forWhom: "Tiredness, hair fall, irregular periods",
-    includes: "CBC, thyroid profile, vitamin D, vitamin B12, fasting sugar",
-    price: "₹3,150",
-  },
-  {
-    name: "Senior Citizen (50+)",
-    forWhom: "A fuller yearly check for parents",
-    includes: "Full Body + Vitamins, plus sodium, potassium, calcium, CRP",
-    price: "₹6,700",
-  },
-  {
-    name: "Child Health Check (0–10 years)",
-    forWhom: "Yearly check-up, frequent fever or tummy trouble, poor appetite",
-    includes: "CBC, ESR, urine routine, stool routine, vitamin D, blood group",
-    price: "₹2,050",
-  },
-];
+/** "Booked for a reason, not a routine?" line under the tabs. */
+export const REASON_PACKAGES: PackageName[] = ["Pre-Surgery Check", "Fever Panel"];
+
+/** The wider Parents' health check card at the end of section 7. */
+export const PARENTS_CARD_PACKAGE: PackageName = "Senior Citizen (50+)";
