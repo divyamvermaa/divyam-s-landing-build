@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import { PACKAGES, PACKAGE_TABS, PARENTS_CARD_PACKAGE, REASON_PACKAGES } from "@/data/packages";
+import {
+  PACKAGES,
+  PACKAGE_REPORT_TIME,
+  PACKAGE_TABS,
+  PARENTS_CARD_PACKAGE,
+  REASON_PACKAGES,
+  TEST_GROUPS,
+  groupsFor,
+} from "@/data/packages";
 import { getTestPrice, numberToPrice, priceToNumber } from "@/data/prices";
 
 describe("health package prices", () => {
@@ -74,5 +82,42 @@ describe("package tabs in section 7", () => {
   it("points the reason line and the parents card at the right packages", () => {
     expect(REASON_PACKAGES).toEqual(["Pre-Surgery Check", "Fever Panel"]);
     expect(PARENTS_CARD_PACKAGE).toBe("Senior Citizen (50+)");
+  });
+});
+
+describe("package report times and groups (3 Dec 2026)", () => {
+  it("keeps the report times Divyam confirmed", () => {
+    expect(PACKAGE_REPORT_TIME).toEqual({
+      "Basic Health Check": "Same day",
+      "Fever Panel": "Same day",
+      "Pre-Surgery Check": "Same day",
+      "Liver and Kidney Check": "Same day",
+      "Full Body Checkup": "1 to 2 days",
+      "Full Body + Vitamins": "1 to 2 days",
+      "Women's Wellness": "1 to 2 days",
+      "Senior Citizen (50+)": "1 to 2 days",
+      "Child Health Check (0 to 10)": "1 to 2 days",
+      "Diabetes Care": "1 to 2 days",
+    });
+  });
+
+  it("never marks a package with thyroid, HbA1c or vitamin D as same day", () => {
+    for (const item of Object.values(PACKAGES)) {
+      const slow = item.tests.some((t) => ["Thyroid profile", "HbA1c", "Vitamin D"].includes(t));
+      if (slow) expect(PACKAGE_REPORT_TIME[item.name], item.name).not.toBe("Same day");
+    }
+  });
+
+  it("puts every package test in exactly one body-system group", () => {
+    for (const item of Object.values(PACKAGES)) {
+      for (const test of item.tests) {
+        expect(TEST_GROUPS.filter((g) => g.tests.includes(test)).length, test).toBe(1);
+      }
+      expect(
+        groupsFor(item.name)
+          .flatMap((g) => g.tests)
+          .sort(),
+      ).toEqual([...item.tests].sort());
+    }
   });
 });

@@ -1,5 +1,4 @@
 import { useId, useState } from "react";
-import { ChevronDown } from "lucide-react";
 
 import {
   BookButton,
@@ -9,11 +8,14 @@ import {
   SectionSub,
 } from "@/components/landing/shared";
 import { HOME_COLLECTION_HOURS, WHATSAPP_MESSAGES } from "@/config/site";
+import { FindYourTest } from "@/components/landing/PricesSection";
 import {
   PACKAGES,
+  PACKAGE_REPORT_TIME,
   PACKAGE_TABS,
-  PARENTS_CARD_PACKAGE,
   REASON_PACKAGES,
+  groupsFor,
+  needsEmptyStomach,
   type PackageName,
 } from "@/data/packages";
 import { HOME_COLLECTION_CHARGE } from "@/data/prices";
@@ -21,7 +23,7 @@ import { cn } from "@/lib/utils";
 
 const HOME_STEPS = [
   "Send their name, address and the test on WhatsApp. A photo of the prescription is enough.",
-  "We reply with the full price and a time. Pay it in full by UPI and the visit is booked.",
+  "We reply with the full price. Pay easily online, and your slot is booked.",
   "Our collection person reaches their home in Ara and takes the sample.",
   "The report comes to the WhatsApp number that booked it, and to their doctor if you want it sent there.",
 ];
@@ -62,7 +64,7 @@ export function HomeCollectionSection() {
         </ol>
 
         <p className="mt-6 max-w-3xl text-lg leading-relaxed">
-          Home collection is paid in full before the visit, by UPI, from wherever you are. Your
+          Home collection is paid in full before the visit, online, from wherever you are. Your
           parents are never asked for money at the door.
         </p>
 
@@ -90,27 +92,28 @@ export function HomeCollectionSection() {
   );
 }
 
-/** Section 7. Tabs by who the visitor is worried about. No badges, countdowns or discounts. */
+/** Section 5. Who tiles, then package cards with report time and opening test groups. */
 export function PackagesSection() {
   const baseId = useId();
-  const [active, setActive] = useState(0);
-  const parents = PACKAGES[PARENTS_CARD_PACKAGE];
+  const [active, setActive] = useState(1);
 
   return (
-    <section
-      id="packages"
-      aria-labelledby="packages-heading"
-      className="scroll-section bg-background"
-    >
-      <div className="section-shell pt-0 sm:pt-0 lg:pt-0">
+    <section id="packages" aria-labelledby="packages-heading" className="scroll-section bg-mist">
+      <div className="section-shell">
         <Eyebrow>Health checks</Eyebrow>
-        <SectionHeading id="packages-heading">One full check, once a year.</SectionHeading>
+        <SectionHeading id="packages-heading">
+          One full check, <em className="text-primary">once a year.</em>
+        </SectionHeading>
         <SectionSub>
           Most of what a full check finds was not troubling anyone yet. That is exactly why it is
           worth finding.
         </SectionSub>
 
-        <div role="tablist" aria-label="Who the check is for" className="mt-8 flex flex-wrap gap-2">
+        <div
+          role="tablist"
+          aria-label="Who the check is for"
+          className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4"
+        >
           {PACKAGE_TABS.map((tab, index) => (
             <button
               key={tab.tab}
@@ -129,14 +132,12 @@ export function PackagesSection() {
                 setActive(next);
                 document.getElementById(`${baseId}-tab-${next}`)?.focus();
               }}
-              className={cn(
-                "focus-ring min-h-12 rounded-full border px-5 text-base font-semibold transition-colors",
-                active === index
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-surface text-primary hover:border-primary",
-              )}
+              className="who-tile focus-ring"
             >
-              {tab.tab}
+              <span className="font-display text-[1.6rem] leading-none font-medium">{tab.tab}</span>
+              <span className="text-sm opacity-80">
+                {tab.cards.length} checks · from {lowestPrice(tab)}
+              </span>
             </button>
           ))}
         </div>
@@ -149,7 +150,7 @@ export function PackagesSection() {
             id={`${baseId}-panel-${index}`}
             aria-labelledby={`${baseId}-tab-${index}`}
             hidden={active !== index}
-            className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+            className="mt-5 grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3"
           >
             {tab.cards.map((card) => (
               <PackageCard key={card.package} name={card.package} line={card.line} />
@@ -166,51 +167,62 @@ export function PackagesSection() {
           ))}
         </p>
 
-        <div className="mt-8 rounded-xl border-2 border-brass bg-surface p-5 sm:p-7">
-          <p className="font-display text-2xl font-semibold text-primary">
-            Parents in Ara, and you can't be there?
-          </p>
-          <p className="mt-3 max-w-3xl text-lg leading-relaxed">
-            Book the Senior Citizen check at {parents.price}. We take the sample at their home for{" "}
-            {HOME_COLLECTION_CHARGE}, and the report comes to the WhatsApp number that booked it.
-          </p>
-          <BookButton
-            message={WHATSAPP_MESSAGES.parents}
-            section="packages_parents"
-            className="mt-5 w-full sm:w-auto"
-          >
-            Book for your parents
-          </BookButton>
-        </div>
-
-        <p className="mt-8 max-w-3xl text-base leading-relaxed">
-          The package price is the sum of the tests inside it. No bundle markup, and no struck-out
-          price that was never charged.
-        </p>
-        <ReplyLine />
+        <FindYourTest />
       </div>
     </section>
   );
 }
 
+function rupees(price: string) {
+  return Number(price.replace(/[^\d]/g, ""));
+}
+
+function lowestPrice(tab: (typeof PACKAGE_TABS)[number]) {
+  return tab.cards
+    .map((card) => PACKAGES[card.package].price)
+    .reduce((low, price) => (rupees(price) < rupees(low) ? price : low));
+}
+
+/** Tests grouped by body system, Vively-style; the first group starts open. */
 function PackageCard({ name, line }: { name: PackageName; line: string }) {
   const item = PACKAGES[name];
+  const groups = groupsFor(name);
   return (
-    <article className="flex flex-col rounded-xl border border-border bg-surface p-5">
-      <h3 className="font-display text-xl font-semibold text-primary">{item.name}</h3>
-      <p className="mt-1 text-[20px] font-bold text-deep-brass tabular-nums">{item.price}</p>
-      <p className="mt-2 text-base leading-snug text-foreground">{line}</p>
-      <details className="price-details mt-3">
-        <summary className="focus-ring inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-[15px] font-semibold text-primary underline underline-offset-4">
-          Tests inside
-          <ChevronDown className="details-chevron size-4" aria-hidden="true" />
-        </summary>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] leading-snug">
-          {item.tests.map((test) => (
-            <li key={test}>{test}</li>
-          ))}
-        </ul>
-      </details>
+    <article className="flex flex-col rounded-3xl border border-border bg-surface p-6">
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="font-display text-[1.65rem] leading-tight font-medium">{item.name}</h3>
+        <p className="shrink-0 font-display text-[1.75rem] leading-tight text-primary">
+          {item.price}
+        </p>
+      </div>
+      <p className="mt-1 text-base leading-snug text-muted-foreground">{line}</p>
+      <p className="mt-3 flex flex-wrap gap-2">
+        <span className="spec-pill">{item.tests.length} tests</span>
+        <span className="spec-pill">Report: {PACKAGE_REPORT_TIME[name].toLowerCase()}</span>
+        {needsEmptyStomach(name) ? <span className="spec-pill">Empty stomach</span> : null}
+      </p>
+      <div className="mt-4 border-b border-border">
+        {groups.map((group, index) => (
+          <details key={group.name} className="test-group" open={index === 0}>
+            <summary className="focus-ring">
+              <span>
+                <span className="block text-base font-semibold">{group.name}</span>
+                <span className="block text-sm leading-snug text-muted-foreground">
+                  {group.line}
+                </span>
+              </span>
+              <span className="group-sign text-xl text-primary" aria-hidden="true" />
+            </summary>
+            <p className="flex flex-wrap gap-2 pb-4">
+              {group.tests.map((test) => (
+                <span key={test} className="test-chip">
+                  {test}
+                </span>
+              ))}
+            </p>
+          </details>
+        ))}
+      </div>
       <div className="mt-auto pt-5">
         <BookButton
           message={WHATSAPP_MESSAGES.package(item.name)}
@@ -246,7 +258,7 @@ const PEOPLE = [
 export function PeopleSection() {
   return (
     <section id="people" aria-labelledby="people-heading" className="scroll-section bg-background">
-      <div className="section-shell pt-0 sm:pt-0 lg:pt-0">
+      <div className="section-shell">
         <Eyebrow>Who handles your sample</Eyebrow>
         <SectionHeading id="people-heading">
           Your sample is handled by trained technologists and checked by a pathologist.
@@ -271,9 +283,8 @@ export function PeopleSection() {
         <p className="mt-6 max-w-3xl text-lg leading-relaxed">
           Your report carries the technologist's signature and the doctor's. That is the second
           check the hero promises. Samples are handled under standard laboratory protocol, and
-          everything that touches your sample is destroyed under our biomedical waste
-          authorisation, so nothing used on it reaches anyone else. The certificate is in the
-          next section.
+          everything that touches your sample is destroyed under our biomedical waste authorisation,
+          so nothing used on it reaches anyone else. The certificate is in the next section.
         </p>
       </div>
     </section>

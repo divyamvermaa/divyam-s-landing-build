@@ -20,6 +20,82 @@ export type HealthPackage = {
   price: string;
 };
 
+export type ReportTime = "Same day" | "1 to 2 days";
+
+/**
+ * Report time per package, confirmed by Divyam on 3 Dec 2026. "Same day" is never a
+ * blanket claim: a package with thyroid, HbA1c or vitamin D takes 1 to 2 days.
+ * src/test/package-data.test.ts checks these.
+ */
+export const PACKAGE_REPORT_TIME: Record<PackageName, ReportTime> = {
+  "Basic Health Check": "Same day",
+  "Fever Panel": "Same day",
+  "Pre-Surgery Check": "Same day",
+  "Liver and Kidney Check": "Same day",
+  "Full Body Checkup": "1 to 2 days",
+  "Full Body + Vitamins": "1 to 2 days",
+  "Women's Wellness": "1 to 2 days",
+  "Senior Citizen (50+)": "1 to 2 days",
+  "Child Health Check (0 to 10)": "1 to 2 days",
+  "Diabetes Care": "1 to 2 days",
+};
+
+/** Tests that need an empty stomach, so the card can say so. */
+const EMPTY_STOMACH_TESTS = new Set(["Blood sugar fasting (BSF)", "Lipid profile"]);
+
+export function needsEmptyStomach(name: PackageName) {
+  return PACKAGES[name].tests.some((test) => EMPTY_STOMACH_TESTS.has(test));
+}
+
+/**
+ * Body-system groups for the opening package cards (Vively-style). Plain words first.
+ * Every package test must belong to exactly one group; the test checks it.
+ */
+export const TEST_GROUPS: { name: string; line: string; tests: string[] }[] = [
+  {
+    name: "Blood health",
+    line: "How your blood carries oxygen and fights infection",
+    tests: ["CBC", "ESR", "Blood grouping"],
+  },
+  {
+    name: "Sugar",
+    line: "Today's sugar and the 3-month average",
+    tests: ["Blood sugar fasting (BSF)", "Blood sugar PP (BSPP)", "HbA1c"],
+  },
+  { name: "Liver", line: "How your liver is handling food and medicines", tests: ["LFT"] },
+  {
+    name: "Kidneys",
+    line: "How well your kidneys clean your blood",
+    tests: ["KFT", "Creatinine", "Urine routine", "Sodium, potassium, calcium"],
+  },
+  { name: "Heart", line: "Cholesterol and the fats in your blood", tests: ["Lipid profile"] },
+  { name: "Thyroid", line: "The gland behind energy, weight and mood", tests: ["Thyroid profile"] },
+  {
+    name: "Vitamins",
+    line: "Behind tiredness, hair fall and weak bones",
+    tests: ["Vitamin D", "Vitamin B12"],
+  },
+  {
+    name: "Fever and infection",
+    line: "What is behind a fever that will not settle",
+    tests: ["CRP", "Dengue", "Malaria", "Widal"],
+  },
+  {
+    name: "Before surgery",
+    line: "Infections a hospital checks before an operation",
+    tests: ["HIV", "HBsAg", "HCV"],
+  },
+  { name: "Stomach", line: "Infection or worms in the gut", tests: ["Stool Routine"] },
+];
+
+export function groupsFor(name: PackageName) {
+  const tests = PACKAGES[name].tests;
+  return TEST_GROUPS.map((group) => ({
+    ...group,
+    tests: group.tests.filter((test) => tests.includes(test)),
+  })).filter((group) => group.tests.length > 0);
+}
+
 const BASIC = ["CBC", "Blood sugar fasting (BSF)", "LFT", "KFT", "Urine routine"];
 const FULL_BODY = [...BASIC, "Lipid profile", "Thyroid profile", "HbA1c"];
 const FULL_BODY_VITAMINS = [...FULL_BODY, "Vitamin D", "Vitamin B12"];

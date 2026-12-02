@@ -1,22 +1,9 @@
-import { useEffect, useId, useState } from "react";
-import { ChevronDown, Search, X } from "lucide-react";
+import { useId, useState } from "react";
+import { Search, X } from "lucide-react";
 
-import {
-  BookButton,
-  Eyebrow,
-  OutlineWhatsApp,
-  SectionHeading,
-  SectionSub,
-} from "@/components/landing/shared";
+import { BookButton, OutlineWhatsApp } from "@/components/landing/shared";
 import { WHATSAPP_MESSAGES } from "@/config/site";
 import { PACKAGES } from "@/data/packages";
-import {
-  ALL_TEST_PRICES,
-  HOME_COLLECTION_CHARGE,
-  PRICE_TABLE,
-  displayPrice,
-  isFeverSeason,
-} from "@/data/prices";
 import {
   TEST_CHIPS,
   getSearchPrice,
@@ -26,81 +13,12 @@ import {
 } from "@/data/tests";
 import { cn } from "@/lib/utils";
 
-/** Section 5. Locked 25 Oct. Never shows where a test runs. */
-export function PricesSection() {
-  // Fever season is decided in the browser, not at prerender time, so the
-  // highlight follows the visitor's date rather than the build date.
-  const [feverSeason, setFeverSeason] = useState(false);
-  useEffect(() => setFeverSeason(isFeverSeason(new Date())), []);
-
-  return (
-    <section id="prices" aria-labelledby="prices-heading" className="scroll-section bg-mist">
-      <div className="section-shell">
-        <Eyebrow>Prices</Eyebrow>
-        <SectionHeading id="prices-heading">Cheap test. Expensive mistake.</SectionHeading>
-        <SectionSub>
-          Every price below is the full price. No hidden charges, and home collection is{" "}
-          {HOME_COLLECTION_CHARGE} anywhere in Ara.
-        </SectionSub>
-
-        <FindYourTest />
-
-        <table className="price-table mt-10 w-full max-w-3xl">
-          <caption className="sr-only">Test prices</caption>
-          <thead>
-            <tr>
-              <th scope="col">Test</th>
-              <th scope="col" className="text-right">
-                Price
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {PRICE_TABLE.map((row) => (
-              <tr key={row.label} className={cn(feverSeason && row.feverSeason && "fever-season")}>
-                <th scope="row">{row.label}</th>
-                <td className="price-cell">{displayPrice(row)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-
-        <details className="price-details mt-4 max-w-3xl">
-          <summary className="focus-ring inline-flex min-h-12 cursor-pointer list-none items-center gap-2 font-semibold text-primary underline underline-offset-4">
-            See all tests and prices
-            <ChevronDown className="details-chevron size-5" aria-hidden="true" />
-          </summary>
-          <table className="price-table mt-4 w-full">
-            <caption className="sr-only">All test prices</caption>
-            <tbody>
-              {ALL_TEST_PRICES.map((item) => (
-                <tr key={item.test}>
-                  <th scope="row">{item.test}</th>
-                  <td className="price-cell">{item.price}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
-
-        <div className="mt-8 max-w-3xl rounded-xl border border-border bg-surface p-5 sm:p-6">
-          <p className="text-lg leading-relaxed">
-            Test not on the list? Send your prescription on WhatsApp and we'll reply with the price.
-          </p>
-          <BookButton
-            message={WHATSAPP_MESSAGES.notListed}
-            section="prices_not_listed"
-            className="mt-4"
-          >
-            Send on WhatsApp
-          </BookButton>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function FindYourTest() {
+/**
+ * Find your test: sits at the end of the health checks section. Approved 3 Dec 2026:
+ * no price table on the main page; a single test's price shows only when searched.
+ * Never shows where a test runs.
+ */
+export function FindYourTest() {
   const inputId = useId();
   const [query, setQuery] = useState("");
   const [chip, setChip] = useState<string | null>(null);
@@ -116,8 +34,11 @@ function FindYourTest() {
     : null;
 
   return (
-    <div className="mt-10 max-w-3xl rounded-xl border border-border bg-surface p-4 sm:p-6">
-      <h3 className="font-display text-2xl font-semibold text-primary">Find your test</h3>
+    <div className="mt-12 rounded-3xl border border-border bg-surface p-6 sm:p-8">
+      <h3 className="font-display text-[1.9rem] leading-tight font-medium">Find your test</h3>
+      <p className="mt-2 text-base text-muted-foreground">
+        Looking for one test? Search it, or tap what it is for.
+      </p>
 
       <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Browse tests by need">
         {TEST_CHIPS.map((item) => (

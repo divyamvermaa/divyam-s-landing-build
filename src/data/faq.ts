@@ -33,7 +33,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         question: "Do you take the sample at home?",
-        answer: `Collection charge ${HOME_COLLECTION_CHARGE}, excluding the test price. Anywhere in Ara, 9 AM to 5 PM.`,
+        answer: `Collection charge ${HOME_COLLECTION_CHARGE}, excluding the test price. Anywhere in Ara, 8 AM to 5 PM.`,
       },
       {
         question: "My parents are in Ara and I am not. Can I book for them?",

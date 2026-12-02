@@ -8,8 +8,8 @@ export function Eyebrow({ children, onDark = false }: { children: ReactNode; onD
   return (
     <p
       className={cn(
-        "text-sm font-semibold tracking-[0.12em] uppercase",
-        onDark ? "text-primary-foreground" : "text-primary",
+        "font-mono text-[12px] font-medium tracking-[0.14em] uppercase",
+        onDark ? "text-primary-foreground" : "text-muted-foreground",
       )}
     >
       {children}
@@ -43,8 +43,8 @@ export function SectionSub({
   return (
     <p
       className={cn(
-        "mt-4 max-w-3xl text-lg leading-relaxed",
-        onDark ? "text-primary-foreground" : "text-foreground",
+        "mt-4 max-w-2xl text-lg leading-relaxed",
+        onDark ? "text-primary-foreground" : "text-muted-foreground",
       )}
     >
       {children}

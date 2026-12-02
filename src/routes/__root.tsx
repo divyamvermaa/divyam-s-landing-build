@@ -92,14 +92,14 @@ export const Route = createRootRouteWithContext()({
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
       {
         rel: "preload",
-        href: "/fonts/inter-400.woff2",
+        href: "/fonts/figtree-latin-400.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",
       },
       {
         rel: "preload",
-        href: "/fonts/source-serif-4-700.woff2",
+        href: "/fonts/newsreader-latin-500.woff2",
         as: "font",
         type: "font/woff2",
         crossOrigin: "anonymous",

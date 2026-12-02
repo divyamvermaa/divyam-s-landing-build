@@ -45,6 +45,13 @@ describe("content rules from the build brief", () => {
     for (const { file, text } of sources) expect(text, file).not.toMatch(/300\+/);
   });
 
+  it("shows no phone number on any page (3 Dec 2026: WhatsApp and email only)", () => {
+    for (const { file, text } of sources) {
+      if (file.endsWith("site.ts")) continue;
+      expect(text, file).not.toMatch(/PHONE_DISPLAY|PHONE_TEL|CallButton|8873758053/);
+    }
+  });
+
   it("keeps payments deferred with no key in the repo", () => {
     expect(PAYMENTS_ENABLED).toBe(false);
     expect(RAZORPAY_KEY_ID).toBe("");

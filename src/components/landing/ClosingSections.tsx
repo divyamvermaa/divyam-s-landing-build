@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ChevronDown, FileCheck2 } from "lucide-react";
 
-import { CallButton, DirectionsButton, WhatsAppButton } from "@/components/ContactButtons";
+import { DirectionsButton, WhatsAppButton } from "@/components/ContactButtons";
 import {
   BookButton,
   Eyebrow,
@@ -14,7 +14,6 @@ import {
   HOME_COLLECTION_HOURS,
   HOURS,
   MAPS_QUERY,
-  PHONE_DISPLAY,
   WHATSAPP_MESSAGES,
 } from "@/config/site";
 import { FAQ_GROUPS } from "@/data/faq";
@@ -103,7 +102,6 @@ const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAPS_QUERY
 export function VisitSection() {
   const rows: [string, string][] = [
     ["Address", ADDRESS],
-    ["WhatsApp and phone", PHONE_DISPLAY],
     ["Lab timings", HOURS],
     ["Home collection", `${HOME_COLLECTION_HOURS}, anywhere in Ara, ${HOME_COLLECTION_CHARGE}`],
   ];
@@ -127,19 +125,7 @@ export function VisitSection() {
                 className="grid gap-1 px-5 py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4"
               >
                 <dt className="font-semibold text-primary">{label}</dt>
-                <dd className="text-base leading-relaxed">
-                  {label === "WhatsApp and phone" ? (
-                    <CallButton
-                      section="visit"
-                      label={PHONE_DISPLAY}
-                      className="focus-ring underline underline-offset-4"
-                    >
-                      {PHONE_DISPLAY}
-                    </CallButton>
-                  ) : (
-                    value
-                  )}
-                </dd>
+                <dd className="text-base leading-relaxed">{value}</dd>
               </div>
             ))}
           </dl>
@@ -166,54 +152,43 @@ export function VisitSection() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-xl border border-border bg-mist p-6 sm:p-8">
-          <p className="font-display text-3xl font-semibold text-primary">Still deciding?</p>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed">
+        <div className="mt-14 flex flex-col items-center rounded-3xl bg-deep px-6 py-12 text-center text-white sm:px-10 sm:py-16">
+          <p className="font-display text-4xl font-medium sm:text-5xl">
+            Still <em className="text-mint">deciding?</em>
+          </p>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-on-deep-soft">
             Send us the test name or a photo of your prescription. We will reply with the price and
             the time.
           </p>
           <BookButton
             message={WHATSAPP_MESSAGES.general}
             section="final_cta"
-            className="mt-6 w-full sm:w-auto"
+            className="mt-8 w-full !min-h-16 px-12 !text-xl sm:w-auto"
           >
             Book on WhatsApp
           </BookButton>
-          <ReplyLine />
+          <ReplyLine className="text-on-deep-soft" />
         </div>
       </div>
     </section>
   );
 }
 
+/** Thin footer: Contact and Privacy only. Email lives on /contact; no phone on the site. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-brass bg-primary px-4 py-10 text-primary-foreground sm:px-6">
-      <div className="mx-auto max-w-5xl">
-        <ul className="space-y-2 text-[15px] leading-relaxed">
-          <li>
-            <strong className="font-display text-lg font-semibold">Divyam Diagnostics</strong>,
-            earlier known as Divyam Janch Ghar
-          </li>
-          <li>{ADDRESS}</li>
-          <li>
-            WhatsApp {PHONE_DISPLAY} · Open {HOURS}
-          </li>
-          <li>
-            Registered under the Clinical Establishment Act, Reg. No. BJR-10/2022 (provisional) ·
-            GST registered
-          </li>
-          <li>Serving Ara since 3 December 1999</li>
-        </ul>
-        <nav aria-label="Footer" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
-          <a href="/contact" className="focus-ring underline underline-offset-4">
-            Contact
-          </a>
-          <a href="/privacy" className="focus-ring underline underline-offset-4">
-            Privacy policy
-          </a>
-        </nav>
-      </div>
+    <footer className="bg-deep px-4 py-4 text-[14px] text-on-deep-soft sm:px-6">
+      <nav
+        aria-label="Footer"
+        className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2"
+      >
+        <a href="/contact" className="focus-ring underline underline-offset-4 hover:text-white">
+          Contact
+        </a>
+        <a href="/privacy" className="focus-ring underline underline-offset-4 hover:text-white">
+          Privacy policy
+        </a>
+      </nav>
     </footer>
   );
 }
@@ -242,7 +217,7 @@ export function MobileStickyBar() {
       aria-hidden={!visible}
       inert={!visible}
     >
-      <div className="grid h-16 grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-2 py-2">
+      <div className="grid h-16 py-2">
         <WhatsAppButton
           message={WHATSAPP_MESSAGES.general}
           section="mobile_bar"
@@ -251,13 +226,6 @@ export function MobileStickyBar() {
         >
           Book on WhatsApp
         </WhatsAppButton>
-        <CallButton
-          section="mobile_bar"
-          label="Call"
-          className="call-button focus-ring px-2 text-lg"
-        >
-          Call
-        </CallButton>
       </div>
     </div>
   );

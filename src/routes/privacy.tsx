@@ -8,7 +8,6 @@ import {
   GRIEVANCE_OFFICER_NAME,
   HOURS,
   LEGAL_NAME,
-  PHONE_DISPLAY,
   SITE_URL,
 } from "@/config/site";
 import { ANALYTICS_ENABLED } from "@/lib/analytics";
@@ -127,8 +126,8 @@ function PrivacyPage() {
       <h2>How long we keep it</h2>
       <p>
         We keep test records for three years from the date of the test. After that, and when the
-        purpose is over, we delete them. WhatsApp messages that are no
-        longer needed are deleted from the lab's phone.
+        purpose is over, we delete them. WhatsApp messages that are no longer needed are deleted
+        from the lab's phone.
       </p>
 
       <h2>Your rights</h2>
@@ -154,7 +153,7 @@ function PrivacyPage() {
             Email: <a href={`mailto:${GRIEVANCE_EMAIL}`}>{GRIEVANCE_EMAIL}</a>
           </li>
         ) : null}
-        <li>WhatsApp or call {PHONE_DISPLAY}</li>
+        <li>On WhatsApp, through any button on our website</li>
         <li>In person at the lab, {HOURS}</li>
         <li>
           By post to {LEGAL_NAME}, {ADDRESS}
