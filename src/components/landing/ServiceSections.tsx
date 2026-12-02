@@ -249,7 +249,7 @@ const PEOPLE = [
   },
   {
     name: "Dr Juned Ahmad",
-    qualification: "MBBS, MD (PAT)",
+    qualification: "MBBS, MD (Pathology)",
     role: "Reviews and signs every report before it goes out.",
   },
 ];
@@ -265,7 +265,7 @@ export function PeopleSection() {
         </SectionHeading>
         <SectionSub>
           At most places you never find out who touched it. Here are the three people every report
-          passes through, and the rules they work to.
+          passes through.
         </SectionSub>
 
         <ul className="mt-8 max-w-3xl divide-y divide-brass/50 border-y border-brass/50">
@@ -279,13 +279,6 @@ export function PeopleSection() {
             </li>
           ))}
         </ul>
-
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed">
-          Your report carries the technologist's signature and the doctor's. That is the second
-          check the hero promises. Samples are handled under standard laboratory protocol, and
-          everything that touches your sample is destroyed under our biomedical waste authorisation,
-          so nothing used on it reaches anyone else. The certificate is in the next section.
-        </p>
       </div>
     </section>
   );
