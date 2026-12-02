@@ -24,7 +24,7 @@ const CERTIFICATE_PHOTOS = [
   {
     src: "/images/certificates/clinical-establishment-registration.webp",
     title: "Clinical Establishment Act registration",
-    detail: "Reg. No. BJR-10/2022, provisional, valid to 22 May 2027",
+    detail: "Reg. No. BJR-10/2022, provisional",
     width: 1000,
     height: 1415,
   },
