@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown, FileCheck2 } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 
 import { DirectionsButton, WhatsAppButton } from "@/components/ContactButtons";
 import {
@@ -19,45 +19,77 @@ import {
 import { FAQ_GROUPS } from "@/data/faq";
 import { HOME_COLLECTION_CHARGE } from "@/data/prices";
 
-const CERTIFICATES = [
-  { title: "Clinical Establishment Act registration", detail: "Reg. No. BJR-10/2022, provisional" },
+// Photographed documents, supplied 3 Dec 2026. Each opens full size so the numbers can be read.
+const CERTIFICATE_PHOTOS = [
   {
-    title: "Biomedical waste disposal authorisation",
-    detail: "Waste is collected and destroyed properly, not thrown out",
+    src: "/images/certificates/clinical-establishment-registration.webp",
+    title: "Clinical Establishment Act registration",
+    detail: "Reg. No. BJR-10/2022, provisional, valid to 22 May 2027",
+    width: 1000,
+    height: 1415,
   },
-  { title: "Pollution control authorisation", detail: "The lab is cleared by the state board" },
-  { title: "Fire safety certificate", detail: "Annual audit, valid to October 2027" },
+  {
+    src: "/images/certificates/gst-registration.webp",
+    title: "GST registration",
+    detail: "Registered under the legal name Divyam Janch Ghar",
+    width: 1000,
+    height: 1415,
+  },
 ];
 
-/** Section 10. Heritage next to the documents that prove it. No NABL logo, ever. */
+const OTHER_AUTHORISATIONS = [
+  "Biomedical waste disposal authorisation",
+  "Pollution control authorisation",
+  "Fire safety certificate",
+];
+
+/** Section 9. Heritage next to the documents that prove it. No NABL logo, ever. */
 export function HeritageSection() {
   return (
     <section id="since-1999" aria-labelledby="heritage-heading" className="scroll-section bg-mist">
       <div className="section-shell">
-        <Eyebrow>Since 1999</Eyebrow>
+        <Eyebrow>The papers</Eyebrow>
         <SectionHeading id="heritage-heading">
-          In Ara since 1999. Same family, same lab.
+          In Ara since 1999. <em className="text-primary">Registered, and here to see.</em>
         </SectionHeading>
         <SectionSub>
-          The lab opened on 3 December 1999 and has been run by the same family since. Pramod ji has
-          been testing samples here since the first year.
+          The lab opened on 3 December 1999 and has been run by the same family since. Tap any
+          certificate to read it in full.
         </SectionSub>
 
-        {/* Certificate photographs go here when supplied: one image per card, caption under it. */}
-        <ul className="certificate-row mt-8">
-          {CERTIFICATES.map((certificate) => (
-            <li key={certificate.title} className="certificate-card">
-              <FileCheck2 className="size-8 text-primary" strokeWidth={1.7} aria-hidden="true" />
-              <p className="mt-3 text-base font-semibold leading-snug text-primary">
-                {certificate.title}
-              </p>
-              <p className="mt-1 text-[15px] leading-snug">{certificate.detail}</p>
+        <ul className="mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+          {CERTIFICATE_PHOTOS.map((certificate) => (
+            <li key={certificate.src}>
+              <a
+                href={certificate.src}
+                target="_blank"
+                rel="noopener"
+                className="focus-ring group block overflow-hidden rounded-2xl border border-border bg-surface transition-transform hover:-translate-y-0.5"
+              >
+                <span className="block aspect-[4/5] overflow-hidden bg-white">
+                  <img
+                    src={certificate.src}
+                    alt={`${certificate.title} certificate`}
+                    width={certificate.width}
+                    height={certificate.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </span>
+                <span className="block border-t border-border p-4">
+                  <span className="block font-semibold leading-snug">{certificate.title}</span>
+                  <span className="mt-1 block text-[15px] leading-snug text-muted-foreground">
+                    {certificate.detail}
+                  </span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
 
-        <p className="mt-6 text-base leading-relaxed">
-          Registered under GST. Legal name on the registration is Divyam Janch Ghar.
+        <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+          Also held: {OTHER_AUTHORISATIONS.join(" · ")}.
         </p>
       </div>
     </section>
