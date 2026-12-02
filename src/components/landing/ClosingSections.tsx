@@ -57,7 +57,7 @@ export function HeritageSection() {
           certificate to read it in full.
         </SectionSub>
 
-        <ul className="mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
+        <ul className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2">
           {CERTIFICATE_PHOTOS.map((certificate) => (
             <li key={certificate.src}>
               <a
@@ -88,7 +88,7 @@ export function HeritageSection() {
           ))}
         </ul>
 
-        <p className="mt-6 text-base leading-relaxed text-muted-foreground">
+        <p className="mx-auto mt-8 max-w-4xl text-center text-lg leading-relaxed text-foreground sm:text-xl">
           Also held: {OTHER_AUTHORISATIONS.join(" · ")}.
         </p>
       </div>
