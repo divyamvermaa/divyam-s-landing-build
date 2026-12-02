@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 
 import { SECURITY_HEADERS, withSecurityHeaders } from "@/config/security-headers";
 
+import nitroConfig from "../../nitro.config";
+
 function parseHeadersFile() {
   const text = readFileSync(path.resolve(__dirname, "../../public/_headers"), "utf8");
   const lines = text.split("\n").filter((line) => line.trim() && !line.trim().startsWith("#"));
@@ -43,5 +45,13 @@ describe("security headers", () => {
     );
     expect(response.headers.get("X-Frame-Options")).toBe("DENY");
     expect(response.headers.get("content-type")).toBe("text/plain");
+  });
+
+  it("sends the same headers on Vercel, where prerendered pages skip the server", () => {
+    expect(nitroConfig.vercel.config.routes[0]).toEqual({
+      src: "/(.*)",
+      headers: SECURITY_HEADERS,
+      continue: true,
+    });
   });
 });

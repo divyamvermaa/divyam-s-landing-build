@@ -1,7 +1,7 @@
 # Security headers for prerendered pages and static files.
 # Mirrors src/config/security-headers.ts; src/test/security-headers.test.ts keeps the two in step.
-# Add once divyamdiagnostics.com resolves over HTTPS:
-#   Strict-Transport-Security: max-age=31536000
+# Vercel ignores this file; nitro.config.ts sends these headers there.
+# Strict-Transport-Security is left out: Vercel already sends it.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://www.google.com https://maps.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
