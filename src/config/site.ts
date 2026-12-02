@@ -7,7 +7,7 @@ export const ADDRESS =
   "Ramna Maidan, 3 Mahavir Tola, in front of Montessori School, Ara, Bhojpur, Bihar 802301";
 export const LANDMARK = "Montessori School";
 export const HOURS = "7 AM to 7 PM, all seven days";
-export const HOME_COLLECTION_HOURS = "9 AM to 5 PM";
+export const HOME_COLLECTION_HOURS = "8 AM to 5 PM";
 export const REPLY_PROMISE =
   "Message us any time. We reply within 30 minutes between 7 AM and 7 PM.";
 export const MAPS_QUERY =

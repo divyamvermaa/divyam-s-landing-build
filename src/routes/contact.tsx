@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { CallButton, DirectionsButton, WhatsAppButton } from "@/components/ContactButtons";
+import { DirectionsButton, WhatsAppButton } from "@/components/ContactButtons";
 import { LegalPage } from "@/components/legal/LegalPage";
 import {
   ADDRESS,
@@ -10,7 +10,6 @@ import {
   HOME_COLLECTION_HOURS,
   HOURS,
   LEGAL_NAME,
-  PHONE_DISPLAY,
   SITE_URL,
   WHATSAPP_MESSAGES,
 } from "@/config/site";
@@ -47,12 +46,8 @@ function ContactPage() {
           </DirectionsButton>
         </dd>
 
-        <dt>WhatsApp and phone</dt>
+        <dt>WhatsApp</dt>
         <dd>
-          <CallButton section="contact_page" label={PHONE_DISPLAY} className="focus-ring">
-            {PHONE_DISPLAY}
-          </CallButton>
-          {" · "}
           <WhatsAppButton
             message={WHATSAPP_MESSAGES.general}
             section="contact_page"
@@ -99,7 +94,7 @@ function ContactPage() {
             </a>
           </li>
         ) : null}
-        <li>WhatsApp or call {PHONE_DISPLAY}</li>
+        <li>On WhatsApp, through any button on our website</li>
         <li>In person at the lab, {HOURS}</li>
         <li>
           By post to {LEGAL_NAME}, {ADDRESS}

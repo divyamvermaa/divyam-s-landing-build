@@ -18,8 +18,9 @@
  */
 
 @theme inline {
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Source Serif 4", serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -64,35 +65,52 @@
   --color-deep-brass: var(--deep-brass);
   --color-mist: var(--mist);
   --color-surface: var(--surface);
+  --color-booking: var(--booking);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-on-deep-soft: var(--on-deep-soft);
+  --color-mint: var(--mint);
+  --color-ours-ink: var(--ours-ink);
 }
 
 :root {
-  --radius: 0.5rem;
-  --background: #faf8f4;
-  --foreground: #1f2a30;
-  --card: #e6f0f2;
-  --card-foreground: #1f2a30;
+  /* "Ara Teal", approved 3 Dec 2026: deep teal hero, white page, WhatsApp-green buttons
+     with dark text. Contrast is measured in src/test/design-tokens.test.ts. */
+  --radius: 1rem;
+  --background: #ffffff;
+  --foreground: #0f1e2b;
+  --card: #ffffff;
+  --card-foreground: #0f1e2b;
   --popover: #ffffff;
-  --popover-foreground: #1f2a30;
+  --popover-foreground: #0f1e2b;
   --primary: #0e4d64;
-  --primary-foreground: #faf8f4;
-  --secondary: #e6f0f2;
+  --primary-foreground: #ffffff;
+  --secondary: #eef5f7;
   --secondary-foreground: #0e4d64;
-  --muted: #e6f0f2;
-  --muted-foreground: #1f2a30;
-  --accent: #e6f0f2;
+  --muted: #eef5f7;
+  --muted-foreground: #4b5d68;
+  --accent: #eef5f7;
   --accent-foreground: #0e4d64;
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(0.98 0.006 80.72);
-  --border: #c9dce1;
-  --input: #c9dce1;
+  --border: #d5e3e8;
+  --input: #c3d6dd;
   --ring: #0e4d64;
-  --brass: #b8862b;
-  --deep-brass: #9a6b1f;
-  --mist: #e6f0f2;
+  --brass: #d5e3e8;
+  --deep-brass: #0e4d64;
+  --mist: #eef5f7;
   --surface: #ffffff;
-  --booking: #128c4a;
-  --booking-hover: #0f7a40;
+  --deep: #0a3442;
+  --deep-2: #0f4556;
+  --on-deep: #ffffff;
+  --on-deep-soft: #d6e6ea;
+  --mint: #8fd9c6;
+  --booking: #25d366;
+  --booking-hover: #1fbf5b;
+  --booking-ink: #062e1a;
+  --booking-edge: #1aa553;
+  --ours: #e5f6ef;
+  --ours-ink: #0b5a45;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -108,43 +126,52 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
 }
 
+/* Self-hosted: a font CDN would break the CSP. Latin subsets only. */
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-400.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-500.woff2") format("woff2");
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-600.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/fonts/figtree-latin-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-500.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter-600.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 600;
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-500-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 500;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-600.woff2") format("woff2");
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin-500.woff2") format("woff2");
   font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Serif 4";
-  src: url("/fonts/source-serif-4-700.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   font-display: swap;
 }
 
@@ -206,14 +233,25 @@
 
 @utility section-heading {
   font-family: var(--font-display);
-  color: var(--primary);
-  font-size: 2rem;
-  line-height: 1.15;
-  font-weight: 600;
+  color: var(--foreground);
+  font-size: 2.125rem;
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 
   @media (min-width: 640px) {
-    font-size: 2.75rem;
+    font-size: 3rem;
+    letter-spacing: -0.02em;
   }
+}
+
+/* Figures set like a printed report: monospace, aligned digits. */
+@utility report-figure {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 
 @utility focus-ring {
@@ -223,23 +261,32 @@
   }
 }
 
-/* White on Booking Green is 4.31:1, so booking buttons are always 18px bold (large text).
-   Never place one on the Petrol band (2.15:1). */
+/* Booking pill: WhatsApp green with dark text (7.49:1). It stands out on the deep teal
+   band (6.69:1) and carries a darker edge on white, where the green alone is soft. */
 @utility booking-button {
   display: inline-flex;
-  min-height: 52px;
+  min-height: 54px;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-md);
+  gap: 0.6rem;
+  border: 1px solid var(--booking-edge);
+  border-radius: 999px;
   background: var(--booking);
-  color: var(--surface);
+  color: var(--booking-ink);
   font-size: 18px;
   font-weight: 700;
   text-align: center;
-  transition: background-color 160ms ease;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
 
   &:hover {
     background: var(--booking-hover);
+  }
+
+  &:active {
+    transform: scale(0.98);
   }
 }
 
@@ -248,13 +295,14 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--primary);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  background: transparent;
   color: var(--primary);
   font-size: 16px;
   font-weight: 600;
   text-align: center;
+  transition: background-color 160ms ease;
 
   &:hover {
     background: var(--mist);
@@ -266,8 +314,8 @@
   min-height: 48px;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--primary);
-  border-radius: var(--radius-md);
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--primary);
   font-weight: 700;
@@ -347,26 +395,32 @@ summary::-webkit-details-marker {
 }
 
 /* Section 5: two columns, hairline rows, bold prices with aligned digits. */
+/* Ruled like a printed report sheet: no box, hairline rows, figures in mono. */
 .price-table {
   border-collapse: collapse;
-  background: var(--surface);
-  border-radius: 12px;
-  overflow: hidden;
+  border-top: 2px solid var(--foreground);
+  border-bottom: 2px solid var(--foreground);
 }
 
 .price-table th,
 .price-table td {
-  padding: 0.75rem 1rem;
+  padding: 0.85rem 0.25rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.4;
-  vertical-align: top;
+  vertical-align: baseline;
 }
 
 .price-table thead th {
-  color: var(--primary);
-  font-weight: 600;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--foreground);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .price-table tbody th {
@@ -380,18 +434,144 @@ summary::-webkit-details-marker {
 }
 
 .price-table .price-cell {
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
-.price-table tr:last-child th,
-.price-table tr:last-child td {
-  border-bottom: 0;
+/* Hero tracker: "Your CBC, today". Steps light in turn; reduced motion shows all lit. */
+.tracker-step {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 11px 0;
 }
 
-.price-table tr.fever-season th,
-.price-table tr.fever-season td {
-  background: rgb(184 134 43 / 14%);
+.tracker-dot {
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  border: 2px solid #6f9aa6;
+  border-radius: 999px;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.tracker-step[data-done="true"] .tracker-dot {
+  border-color: var(--booking);
+  background: var(--booking);
+  box-shadow: 0 0 0 5px rgb(37 211 102 / 18%);
+}
+
+.tracker-step[data-done="false"] .tracker-text {
+  opacity: 0.55;
+}
+
+.tracker-text {
+  transition: opacity 300ms ease;
+}
+
+.tracker-bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.tracker-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--booking), var(--mint));
+  transition: width 500ms ease;
+}
+
+/* Who tiles: the selected one turns deep teal. */
+.who-tile {
+  display: flex;
+  min-height: 88px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 1rem 1.1rem;
+  text-align: left;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.who-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+}
+
+.who-tile[aria-selected="true"] {
+  border-color: var(--deep);
+  background: var(--deep);
+  color: #ffffff;
+}
+
+/* Opening body-system groups on package cards. */
+.test-group > summary {
+  display: flex;
+  min-height: 56px;
+  cursor: pointer;
+  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--border);
+  padding: 0.75rem 0;
+}
+
+.test-group .group-sign::before {
+  content: "+";
+}
+
+.test-group[open] .group-sign::before {
+  content: "\2212";
+}
+
+.spec-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--mist);
+  padding: 0.3rem 0.75rem;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.test-chip {
+  display: inline-flex;
+  border-radius: 999px;
+  background: var(--mist);
+  padding: 0.35rem 0.8rem;
+  font-size: 14px;
+}
+
+/* Comparison table: our column tinted. */
+.compare-table th.ours,
+.compare-table td.ours {
+  background: var(--ours);
+}
+
+.compare-table td.ours {
+  color: var(--ours-ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .who-tile:hover {
+    transform: none;
+  }
 }
 
 /* Section 10: a row on desktop, a swipeable row on phones. */

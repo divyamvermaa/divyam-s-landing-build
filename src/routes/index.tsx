@@ -8,18 +8,13 @@ import {
   VisitSection,
 } from "@/components/landing/ClosingSections";
 import { Hero, SiteHeader } from "@/components/landing/HeaderHero";
-import { PricesSection } from "@/components/landing/PricesSection";
 import {
   HomeCollectionSection,
   PackagesSection,
   PeopleSection,
   ReviewsSlot,
 } from "@/components/landing/ServiceSections";
-import {
-  AuthorityStrip,
-  QuickActions,
-  ReportTodaySection,
-} from "@/components/landing/TrustSections";
+import { CompareSection, HelpCards, ProofStrip } from "@/components/landing/TrustSections";
 import { BRAND, GOOGLE_SITE_VERIFICATION, MAPS_QUERY, SITE_URL } from "@/config/site";
 import { faqStructuredData } from "@/data/faq";
 
@@ -45,17 +40,7 @@ export const Route = createFileRoute("/")({
         ? [{ name: "google-site-verification", content: GOOGLE_SITE_VERIFICATION }]
         : []),
     ],
-    links: [
-      { rel: "canonical", href: `${SITE_URL}/` },
-      {
-        rel: "preload",
-        href: "/images/lab-hero-1280.webp",
-        as: "image",
-        type: "image/webp",
-        imageSrcSet: "/images/lab-hero-640.webp 640w, /images/lab-hero-1280.webp 1280w",
-        imageSizes: "(min-width: 1024px) 46vw, 100vw",
-      },
-    ],
+    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
     scripts: [
       {
         type: "application/ld+json",
@@ -66,7 +51,6 @@ export const Route = createFileRoute("/")({
           alternateName: ["Divyam Path Labs", "Divyam Janch Ghar"],
           url: SITE_URL,
           logo: `${SITE_URL}/images/logo-full.webp`,
-          telephone: "+91-8873758053",
           foundingDate: "1999-12-03",
           address: {
             "@type": "PostalAddress",
@@ -107,19 +91,18 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// The 12 sections of the copy doc, in order (3b sits under the authority strip).
+// The 10-section plan approved 3 Dec 2026 (see 05-page-spec.md in the project folder).
 function Index() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
       <main>
         <Hero />
-        <AuthorityStrip />
-        <QuickActions />
-        <ReportTodaySection />
-        <PricesSection />
-        <HomeCollectionSection />
+        <ProofStrip />
+        <HelpCards />
         <PackagesSection />
+        <CompareSection />
+        <HomeCollectionSection />
         <PeopleSection />
         <ReviewsSlot />
         <HeritageSection />

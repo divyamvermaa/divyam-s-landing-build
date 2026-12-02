@@ -29,7 +29,7 @@ describe("FAQ content", () => {
       "Yes. The lab is open 7 AM to 7 PM, all seven days.",
     );
     expect(answer("Do you take the sample at home?")).toBe(
-      "Collection charge ₹150, excluding the test price. Anywhere in Ara, 9 AM to 5 PM.",
+      "Collection charge ₹150, excluding the test price. Anywhere in Ara, 8 AM to 5 PM.",
     );
   });
 
